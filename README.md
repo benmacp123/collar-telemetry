@@ -15,62 +15,128 @@ Protected-area teams receive collar fixes that arrive late, out of order,
 twice or not at all. The useful product is not the data but the alert:
 raised quickly, raised once, and right often enough to act on.
 
-## The answer so far
+## The answer
 
-**Every recorded death raises an alert, but GPS stillness alone cannot
-say an animal is dead.** On held-out vultures (23 deployments, 491
-animal-months, 10 recorded deaths; thresholds frozen on an earlier set,
-though this set has since been looked at again, see
-[Limitations](#limitations)):
+**GPS stillness alone cannot say an animal is dead, so the pipeline no
+longer claims it does.** A still collar raises a self-clearing
+*stationary: check* watch alert for a person to look at. Only an
+*escalated* "possible death" alert, which needs evidence beyond
+stillness (the still collar then falling silent), is emailed. Both tiers
+were judged once on fresh held-out sets, never used to choose a setting,
+against targets fixed in advance in
+[`config/experiment.toml`](config/experiment.toml)
+(`make score-fresh`, [`results/fresh/`](results/fresh/)):
+
+| Target | White storks, 3 held-out populations | Acopian vultures |
+|---|---|---|
+| Birds, animal-months | 154, 2,784 | 85, 3,278 |
+| Carcass deaths | 43 | 0 (tracks end at each death) |
+| Uploads judged under | GSM, hourly | Satellite, daily |
+| Watch load, at most 0.435 per animal-month | 0.434, 0.416 met; 0.543 missed | 0.245 met |
+| Watch median clear on living birds, at most 12 h | 23.9, 22.0, 27.0 h missed | 7.0 h met |
+| Watch carcasses flagged by the mark, at least 80% | 42 of 43 (97.7%) met | not measurable |
+| Escalated precision, Wilson lower bound above 15% | 47 of 125 (37.6%), lower bound 29.6%, met | unvalidated |
+| Escalated carcasses flagged by the mark, at least 50% | 20 of 43 (46.5%, 32.5-61.1%) missed | unvalidated |
+| Escalated load, at most 0.145 per animal-month | 0.048 met | unvalidated |
+
+The mark is the median time tuning carcass collars kept reporting (106 h
+for storks, 92.5 h for vultures), so half are silent by then. Stork load
+and clear time are judged per population, the rest pooled, as fixed
+before the run.
+
+**On storks the escalated alert is right often enough to act on, but
+catches just under half the carcasses in time.** Over a third of its
+alerts were real deaths, at about one alert every three weeks for 30
+birds, so an email is worth opening; it misses the detection target by
+two carcasses, inside its interval. The watch tier catches nearly every
+carcass but stays open for about a day on living storks, which rest for
+days at nests and on tags that fix only a few times a day. On the tuning
+populations a longer window only made this worse (median clear 26 and
+47.5 h at 24 h, 75 and 96 h at 48 h,
+[`results/sweep/STORKS.md`](results/sweep/STORKS.md)), since it keeps
+only the long bouts. The Acopian tracks stop at each death, so the
+escalated tier is still unvalidated on vultures; what that set does show
+is the watch's false-alert load and clear time on living birds.
+
+![Held-out stork measures against their targets](results/figures/storks-fresh-targets.png)
+
+**The vulture clear time follows the window's phase, not its length.**
+Living vultures leave the roost mostly between 12:00 and 21:00 UTC
+(morning to afternoon locally), so a stillness window that ends just
+before that departure clears within hours, and one that ends just after
+it waits a whole day. On the tuning black vultures a 39 h window clears
+in a median 8 h and a 42 h window in 17 h. The 7.0 h (Acopian) and 8.0 h
+(tuning) medians at 36 h therefore partly reflect where 36 h falls
+against the departure, and a small window change could undo them. The
+stork miss is the long bouts, not phase, so no phase-free measure would
+pass it.
+
+**Why stillness alone fails: a ceiling set by arithmetic.** On the first
+vulture study's held-out years the alert raised 0.38 false alerts per
+animal-month against one carcass per 98 animal-months, so a detector
+that fired exactly once on every carcass would still be right only 2.6%
+of the time (the *ceiling*); the old mortality alert managed 3.1%. The
+false alerts are living birds resting: on the tuning set, still bouts
+longer than the 36 h window come about 70 times as often as carcasses
+(0.61 against 0.0085 per animal-month), and black vultures stay still
+that long four times as often as turkey vultures. No window or box in the
+sweep, up to 120 h and 300 m, gets above 6% on the tuning set
+([`results/sweep/SWEEP.md`](results/sweep/SWEEP.md)). The storks' tail
+is longer still: past a week, 0.10-0.14 bouts per animal-month against
+the vultures' 0.024.
+
+![Living still bouts against carcasses, by species](results/figures/stillness-tail.png)
+
+**Second signals did not hold up.** Each was frozen on tuning data, with
+its decision rule written first, and scored once on the fresh sets
+([`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), "Escalation cues and
+marks"):
+
+- *Fix-rate cue* (a carcass collar reporting less often): 3.7% precision
+  on held-out storks against a 10% target, so it is dropped.
+- *Stork acceleration cue* (low movement on the accelerometer): a
+  likelihood ratio of 3.1 on tuning fell to 1.6 on held-out storks;
+  living storks are active while their position is still.
+- *Vulture flat-activity cue* (a constant activity counter, from the tag
+  manual, nothing fitted): fired on none of the 105 living-bird watch
+  alerts it could judge (Wilson upper bound 3.5%), but its carcass side
+  is untested and 684 alerts had no readings.
+- *Hidden-Markov fate model* (three states, the dead one absorbing):
+  no cut reaches the escalated alert's load on tuning storks, since long
+  rests build up evidence the way a carcass does
+  ([`results/hmm/HMM.md`](results/hmm/HMM.md)).
+- *Sparse-tag and low-battery marks*: neither passed its rule without
+  hiding real deaths, so neither was added.
+
+### The first vulture held-out set (seen, not judged)
+
+Before the fresh sets, the vulture study was split by period (tuning
+before 2013) and the 2013-on deployments scored once the thresholds were
+frozen. That set has since been seen six more times, each logged in
+[`results/LOOKS.md`](results/LOOKS.md), so its figures are shown as seen,
+not as a test (23 deployments, 491 animal-months, 10 recorded deaths):
 
 | | Ideal arrival | Daily satellite upload |
 |---|---|---|
 | Deaths that raised an alert | 10 of 10 | 10 of 10 |
-| Carcasses flagged by the mortality detector within 92.5 h | 4 of 5 | 4 of 5 |
+| Carcasses flagged by the watch alert within 92.5 h | 4 of 5 | 4 of 5 |
 | Deaths with no carcass period (collar stops) flagged by the gap detector | 5 of 5, at 36 h | 5 of 5, at 60 h |
 | All alerts per animal-month | 1.1 | 0.9 |
-| Mortality alerts that were real deaths | 3.1% | 3.1% |
-| Mortality alerts that were real deaths or tag events | 4.1% (1.5-10%) | 4.1% (1.5-10%) |
+| Watch alerts that were real deaths | 3.1% | 3.1% |
+| Watch alerts that were real deaths or tag events | 4.1% (1.5-10%) | 4.1% (1.5-10%) |
 | Best a stillness alert could do at that false-alert rate (ceiling) | 2.6% | 2.6% |
-| "Potential death" alerts that were real deaths | 27% (8.1-77%) | 40% (14-80%) |
+| "Possible death" alerts that were real deaths | 27% (8.1-77%) | 40% (14-80%) |
 
-Brackets are 95% intervals from resampling whole birds. The mortality
-alert's precision is not a tuning failure; it is set by arithmetic. The
-held-out set has one carcass per 98 animal-months and the alert raises
-0.38 false alerts per animal-month, so a detector that fired exactly once
-on every carcass would still be right only 2.6% of the time (the
-*ceiling*). The false alerts are living birds resting: on the tuning set,
-still bouts longer than the 36 h window come about 70 times as often as
-carcasses (0.61 against 0.0085 per animal-month), 17 of them lasted over
-a week, and black vultures sit still for that long four times as often
-as turkey vultures. No window or box in the sweep, up to 120 h and 300 m,
-gets above 6% real deaths on the tuning set
-([`results/sweep/SWEEP.md`](results/sweep/SWEEP.md)). Even an alert on
-every silent collar does better, at 5.9%.
-
-![Living still bouts against carcasses, by species](results/figures/stillness-tail.png)
-
-For a programme tracking 30 vultures, all alert types together come to
-about one a day; the mortality alert alone is about 0.4 a day, nearly all
-false. The "potential death" alert (still, then silent) is 9 to 14 times
-as precise as the mortality alert on this set (8 times under GSM uploads),
-but that is a point estimate: with five carcasses the intervals allow anything from about 2
-to 35 times. It also catches no death the other alerts miss, and usually
-comes once a carcass collar stops reporting, so it confirms a death
-rather than giving the first warning.
+Brackets are 95% intervals from resampling whole birds. The escalated
+alert is 9 to 14 times as precise as the watch alert here, but with five
+carcasses the intervals allow anything from about 2 to 35 times. It
+catches no death the other alerts miss, and usually comes once a carcass
+collar stops reporting, so it confirms a death rather than giving the
+first warning. On the vulture tuning set the watch misses its load
+(0.586 per animal-month) and carcass target (4 of 6), and no
+black-vulture window meets load and clear time together, so 36 h stays.
 
 ![Share of held-out deaths flagged by deadline, by arrival scenario](results/figures/vultures-scoring-delay.png)
-
-**What changes next.** The mortality alert no longer claims a death:
-it is now a self-clearing "stationary: check" watch, and only an
-escalated tier, which fires on evidence independent of stillness, is
-emailed. Its first rule is the collar falling silent (the potential-death
-alert); body-state sensors such as activity counters follow where a study
-has them. Next, the watch gets a longer window for black vultures, chosen
-on tuning-set load alone. Numeric targets for each tier are now fixed in
-[`config/experiment.toml`](config/experiment.toml), before anything is
-scored again, and new rules will be validated once on studies not used
-so far: a second vulture study and five white stork populations.
 
 One tuning-set death shows how the alerts and the upload pattern combine.
 The turkey vulture's collar kept reporting from the carcass for 88 h. With
@@ -122,37 +188,14 @@ rest of live mode; ticking less often trades that cost against slower
 gap alerts. Method, latency and the deploy steps are in
 [`infra/README.md`](infra/README.md).
 
-**Status:** detection core (mortality, data gap, unusual movement,
-geofence), local replay and evaluation complete. Cloud handlers checked
-end to end against an AWS emulator (moto) and then on AWS, deployed with
-Terraform and destroyed after the run. The two alert tiers were scored
-once on fresh held-out sets (white storks, Acopian vultures): the escalated
-tier meets its precision and load targets on storks and narrowly misses its
-detection-rate target; a hidden-Markov fate model did not beat it. Next: the
-final write-up.
-
-### Held-out scoring
-
-Three stork populations (154 birds, 43 carcass deaths) and the Acopian
-vultures (85 birds) were held out unseen and scored once each against
-targets fixed in advance (`make score-fresh`,
-[`results/fresh/`](results/fresh/)). On storks the escalated "possible
-death" alert was right 47 times in 125 (37.6%, Wilson 95% lower bound 29.6%
-against a 15% target) at 0.048 alerts per animal-month (target 0.145), but
-flagged 20 of 43 carcasses by the 106 h mark (46.5%, interval 32.5-61.1%,
-target 50%). The watch tier caught 42 of 43 by the mark, met its load in two
-of three populations, and missed its 12 h clear time everywhere (22-27 h).
-The fix-rate cue failed (3.7% precision) and is dropped. The Acopian tracks
-end at each death, so the set holds no carcass and the escalated tier stays
-unvalidated on vultures; their watch tier met load (0.245) and clear time
-(7.0 h).
-
-![Held-out stork measures against their targets](results/figures/storks-fresh-targets.png)
-
-A three-state hidden-Markov fate model (step 4.3, `make hmm-spike`,
-[`results/hmm/HMM.md`](results/hmm/HMM.md)) could not reach the escalated
-tier's alert load on tuning storks at any cut: long rests build up evidence
-the way a carcass does.
+**Status:** complete. Detection core (mortality watch, data gap, unusual
+movement, geofence, escalated possible death), local replay and
+evaluation done; cloud handlers checked end to end against an AWS
+emulator (moto) and then on AWS, deployed with Terraform and destroyed
+after the run. Both alert tiers were scored once on fresh held-out sets:
+the escalated tier meets its precision and load targets on storks and
+narrowly misses its detection target, and is unvalidated on vultures. A
+possible extension is a collar power budget.
 
 ## How it works
 
@@ -167,12 +210,12 @@ each layer to its own imports.
 ```mermaid
 flowchart TB
     data[("Movebank tracks<br>data/raw/")] --> arrival["Arrival scenarios<br>ideal, GSM, satellite"]
-    storks[("Stork extract, hourly GPS<br>(acceleration not read yet)")] --> arrival
+    storks[("Stork extract<br>hourly GPS and acceleration")] --> arrival
     core{{"Detection core<br>cleaning, detectors,<br>alert lifecycle and tiers"}}
     experiment[("Experiment definition<br>sets, sweep grid, targets")]
 
     subgraph local ["Local replay runner (every result here)"]
-        replay["Replay runner"] --> evaluation["Evaluation and sweep<br>tables and figures"]
+        replay["Replay runner"] --> evaluation["Evaluation, sweeps and<br>fresh held-out scoring"]
     end
 
     subgraph aws ["AWS, deployed with Terraform"]
@@ -247,7 +290,10 @@ flowchart TB
   count, and make up 94 of the 185 held-out false mortality alerts.
   Five birds are labelled `tag-event` (dropped, stuck or failing tag;
   grounded bird), from a start time set from comments and tracks
-  ([`data/SOURCES.md`](data/SOURCES.md)). Their alerts count as correct for
+  ([`data/SOURCES.md`](data/SOURCES.md)). Stork deaths come from the
+  individuals' death comments, since their end types cannot be trusted,
+  each graded found, reported or inferred from the accelerometer (the
+  last left out when scoring an acceleration cue). Their alerts count as correct for
   the mortality alert, which names dropped tags, and as wrong for
   "potential death".
 - **Death start** (our definition): the earliest fix from which every
@@ -265,30 +311,47 @@ flowchart TB
   across fix rates: the two sets differ in years, sites, species mix and
   tag type, and held-out turkey vultures raised more false alarms than
   tuning ones (0.33 against 0.18). Splitting by period mixes all of
-  these, so new rules will be validated on separate studies instead.
-- **Reference mark:** 92.5 h, the median time carcass collars in the
-  tuning set kept reporting, so half are silent by then.
+  these, and the set has since been seen, so the tiers were judged on
+  fresh sets instead.
+- **Fresh held-out sets:** whole studies or populations, split before any
+  track was downloaded: three of the five white stork populations
+  (Rheinland-Pfalz, Vorarlberg, Oberschwaben; SW Germany and Bavaria are
+  the tuning populations) and the Acopian vulture study. No routine
+  target opens them; `make score-fresh` scores each once, logs the look
+  and refuses a second run.
+- **Reference mark:** the median time carcass collars in the tuning set
+  kept reporting, so half are silent by then: 92.5 h for vultures, 106.1 h
+  for storks.
 - **Targets:** fixed in advance in
   [`config/experiment.toml`](config/experiment.toml), with the sets, the
   sweep grid and the upload pattern each study is judged under (daily
-  satellite for vultures). The tables print each target beside its measured
-  value, and only a set a target names can pass or miss it: the held-out
-  vultures have been seen, so they are shown but never judged.
+  satellite for vultures, GSM for storks). The tables print each target
+  beside its measured value, and only a set a target names can pass or
+  miss it: the first vulture held-out set has been seen, so it is shown
+  but never judged.
 
 ![Threshold sweep on the tuning set](results/figures/sweep-vultures-tuning.png)
 
 ## Limitations
 
-- **Small numbers.** 6 tuning and 5 held-out carcasses.
-- **Most settings are still provisional.** Of the 60 settings in
-  [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), 12 were measured on
-  tuning data, including those behind the vulture results (the mortality
-  box and window, the leaving radius, the gap allowance and the
-  reference mark). 2 come straight from the literature, 32 are
-  provisional (4 of them literature-informed) and 14 are design choices.
+- **Small numbers.** 6 tuning and 5 held-out vulture carcasses, 43
+  held-out stork carcasses, none in the Acopian set. The escalated tier's
+  detection-rate miss (46.5% against 50%) lies well inside its interval,
+  and Wilson intervals treat alerts as independent, though false alerts
+  cluster on a few birds.
+- **The escalated tier is validated on storks only.** The Acopian DOI
+  package ends each dead bird's track at its death, so no vulture set
+  holds an unseen carcass; on vultures the tier is shown on the seen set
+  only.
+- **Many settings are still provisional.** Of the 83 settings in
+  [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), 19 were measured on
+  tuning data, including those behind the headline results (the mortality
+  box and windows, the leaving radius, the gap allowance, the reference
+  marks and the frozen cues). 3 come straight from the literature, 37 are
+  provisional (4 of them literature-informed) and 24 are design choices.
   The mammal mortality windows, the movement and geofence settings and
   the arrival scenarios are all provisional.
-- **The held-out set is no longer untouched.** It was first scored when
+- **The first vulture held-out set is no longer untouched.** It was first scored when
   the thresholds were frozen (2026-10-18) and has been seen six more
   times since, each logged in [`results/LOOKS.md`](results/LOOKS.md):
   the potential-death alert, which has no tuned parameter; a candidate
@@ -300,8 +363,8 @@ flowchart TB
   mortality alert's precision; a rescore that added intervals with no
   detector change; and a rescore for the tag-event label. The commits cannot show whether held-out figures
   were seen before the radius was chosen. Its figures are therefore
-  reported as seen, not as an independent test, and new rules will be
-  scored on fresh studies.
+  reported as seen, not as an independent test; the tiers were judged on
+  the fresh sets instead, each scored once.
 - **Sparse carcass collars are the blind spot.** A collar on a carcass
   often sends few fixes; below six in the window the mortality detector
   cannot fire, and only the gap detector notices.
@@ -321,8 +384,9 @@ flowchart TB
 
 ## Data
 
-All three tracking studies are CC0 1.0, from the Movebank Data
-Repository; full citations, file details and retrieval dates are in
+All tracking data come from Movebank: the vulture, jackal and elephant
+studies are CC0 1.0, the storks and the Acopian vultures CC BY 4.0. Full
+citations, file details and retrieval dates are in
 [`data/SOURCES.md`](data/SOURCES.md).
 
 - Vultures, southeastern United States: Kluever BM (2026),
@@ -338,10 +402,16 @@ Repository; full citations, file details and retrieval dates are in
   [`data/SOURCES.md`](data/SOURCES.md)): an hourly extract of GPS fixes
   and accelerometer summaries for 339 birds, in
   [`data/raw/storks/`](data/raw/storks/). Committed for the second case
-  study. The two tuning populations' GPS fixes are replayed; the three
-  held-out populations are not opened by any routine target, and the
-  accelerometer summaries are not read yet. Rebuilt only by the optional
-  `make fetch-storks`, which needs a Movebank account.
+  study. The two tuning populations are replayed and their accelerometer
+  summaries feed the acceleration cue and the fate-model spike; the
+  three held-out populations are opened only by `make score-fresh`.
+  Rebuilt only by the optional `make fetch-storks`, which needs a
+  Movebank account.
+- Vultures, Acopian Center USA: Bildstein KL, Barber
+  D, Bechard MJ, Graña Grilli M, Therrien J (2021),
+  <https://doi.org/10.5441/001/1.f3qt46r2>, CC BY 4.0. 85 deployments,
+  committed pruned and unseen as a fresh held-out set; rebuilt only by
+  the optional `make fetch-acopian`.
 - Park boundaries for Etosha and Kruger: © OpenStreetMap contributors,
   under the Open Database Licence (ODbL 1.0), relations 2982497 and
   1752987, in [`data/raw/boundaries/`](data/raw/boundaries/). Refreshed
@@ -365,6 +435,9 @@ make stillness  # how often living animals stay still (about 30 s)
 make bouts      # stork long still bouts sorted by cause (about 1 min)
 make fledging   # stork alerts before and after leaving the nest
 make acceleration   # stork acceleration cue: likelihood ratios at the watch alert
+make sweep-storks   # stork window sweep on the tuning populations
+make hmm-spike      # hidden-Markov fate model, stork tuning folds only
+make heldout-check  # load the Acopian vultures with no detector run
 make cloud-local  # handlers in Lambda containers on moto (Docker, ~6 min)
 make cloud-moto   # every study through the handlers on in-process moto
 ```
@@ -377,13 +450,18 @@ output is. It never rescores the held-out vulture set: its last results
 file is read back unchanged. Only `make score WHY="what changed"`
 rescores it, and each time it appends the date, commit, reason and
 headline figures to [`results/LOOKS.md`](results/LOOKS.md), which also
-lists the earlier looks. Runs are seeded and reproduce byte for byte.
+lists the earlier looks. The fresh sets were scored once each with
+`make score-fresh SET=storks|acopian WHY="..."`, which refuses to run
+again once `results/fresh/<set>.json` exists; `REHEARSE=<dir>` runs the
+same code on tuning data. Runs are seeded and reproduce byte for byte.
 
 ## Licence
 
 Code, documentation and results are released under the MIT Licence; see
-[`LICENSE`](LICENSE). The Movebank tracking data in `data/raw/` keeps its
-original CC0 1.0 licence; please cite the studies listed above. The park
+[`LICENSE`](LICENSE). The Movebank tracking data in `data/raw/` keep their
+original licences (CC0 1.0, or CC BY 4.0 for the storks and the Acopian
+vultures, which require the citations above); please cite the studies
+listed above. The park
 boundaries in `data/raw/boundaries/` are an
 OpenStreetMap extract and stay under the ODbL 1.0, © OpenStreetMap
 contributors; maps drawn from them carry that attribution.
