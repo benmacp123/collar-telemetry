@@ -40,6 +40,7 @@ LABELS = ROOT / "data" / "labels.csv"
 RESULTS = ROOT / "results"
 FRESH_DIR = RESULTS / "fresh"
 LOOKS = RESULTS / "LOOKS.md"
+FIGURE = RESULTS / "figures" / "storks-fresh-targets.png"
 SOURCE_PATHS = ("src", "scripts", "data", "config", "Makefile", "pyproject.toml")
 SETS = ("storks", "acopian")
 
@@ -61,8 +62,13 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="run on the matching tuning set, write here, log nothing",
     )
+    parser.add_argument(
+        "--render",
+        action="store_true",
+        help="rewrite the set's Markdown from its saved results; no scoring",
+    )
     args = parser.parse_args()
-    if args.rehearse is None and not args.why.strip():
+    if args.rehearse is None and not args.render and not args.why.strip():
         parser.error("a scoring run needs --why: say why the set is scored now")
     return args
 
@@ -221,9 +227,45 @@ def log_look(report: dict, commit: str, why: str) -> None:
     print(f"logged the look in {LOOKS.relative_to(ROOT)}")
 
 
+def render(name: str) -> None:
+    """Rewrite a scored set's Markdown from its results file, scoring nothing.
+
+    Interval bounds are clamped to 0-1 on the way, as ``wilson`` now does.
+
+    Args:
+        name: The set, ``storks`` or ``acopian``.
+    """
+    path = FRESH_DIR / f"{name}.json"
+    report = json.loads(path.read_text(encoding="utf-8"), object_hook=_clamp)
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    writer = fresh.stork_markdown if name == "storks" else fresh.vulture_markdown
+    (FRESH_DIR / f"{name.upper()}.md").write_text(writer(report), encoding="utf-8")
+    if name == "storks":
+        fresh.write_figure(report, FIGURE)
+    print(f"rewrote {name} from {path.relative_to(ROOT)}")
+
+
+def _clamp(block: dict) -> dict:
+    """Clamp a saved Wilson interval to 0-1.
+
+    Args:
+        block: One JSON object as it is read.
+
+    Returns:
+        The object, with any ``wilson`` pair clamped.
+    """
+    bounds = block.get("wilson")
+    if isinstance(bounds, list) and len(bounds) == 2:
+        block["wilson"] = [max(0.0, bounds[0]), min(1.0, bounds[1])]
+    return block
+
+
 def main() -> None:
     """Score one set and write its report, logging the look unless rehearsing."""
     args = parse_args()
+    if args.render:
+        render(args.set)
+        return
     settings = experiment()
     rehearse = args.rehearse is not None
     out = args.rehearse if rehearse else FRESH_DIR
@@ -249,6 +291,8 @@ def main() -> None:
         text = fresh.vulture_markdown(report)
     result_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     (out / f"{args.set.upper()}.md").write_text(text, encoding="utf-8")
+    if args.set == "storks":
+        fresh.write_figure(report, out / FIGURE.name if rehearse else FIGURE)
     print(f"wrote {result_path}")
     if not rehearse:
         log_look(report, commit, args.why)

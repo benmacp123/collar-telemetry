@@ -159,6 +159,8 @@ class Experiment:
             only to describe data, never by a detector or a score.
         gates: The file's ``[gate]`` table: alert marks being chosen, each
             with its decision rule.
+        spikes: The file's ``[spike]`` table: exploratory models, each
+            with the rule that decides whether it goes further.
         targets: Every target, in the file's order.
     """
 
@@ -188,6 +190,7 @@ class Experiment:
     cues: dict
     descriptive: dict
     gates: dict
+    spikes: dict
     targets: tuple[Target, ...]
 
     def scoring_from(self, study: str) -> datetime | None:
@@ -360,5 +363,6 @@ def experiment() -> Experiment:
         cues=raw.get("cues", {}),
         descriptive=raw.get("descriptive", {}),
         gates=raw.get("gate", {}),
+        spikes=raw.get("spike", {}),
         targets=tuple(_target(entry, animal_month) for entry in raw["targets"]),
     )

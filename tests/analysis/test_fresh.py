@@ -1,6 +1,7 @@
 """Tests for the fresh-set scoring in ``telemetry.analysis.fresh``."""
 
 import importlib.util
+import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -268,3 +269,13 @@ def test_a_set_is_scored_only_once(tmp_path, monkeypatch):
     )
     with pytest.raises(SystemExit, match="scored once"):
         script.main()
+
+
+def test_stork_figure_draws_every_target_from_the_saved_report(tmp_path):
+    """The verdict figure is built from the committed results, all rows drawn."""
+    report = json.loads((ROOT / "results" / "fresh" / "storks.json").read_text())
+    shares, loads = fresh._figure_rows(report)  # pylint: disable=protected-access
+    assert len(shares) == 4 and len(loads) == 4
+    assert any(not row["met"] for row in shares)
+    fresh.write_figure(report, tmp_path / "f.png")
+    assert (tmp_path / "f.png").stat().st_size > 10_000

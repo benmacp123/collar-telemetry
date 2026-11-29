@@ -1,5 +1,6 @@
 """Tests for the precision intervals and the base-rate ceiling."""
 
+import math
 import numpy as np
 import pytest
 
@@ -112,3 +113,10 @@ def test_rate_bootstrap_identical_birds_give_a_point():
 def test_rate_bootstrap_without_exposure_is_none():
     """No tracked time gives no rate."""
     assert rate_bootstrap([(0, 0.0)]) is None
+
+
+def test_wilson_bounds_never_print_as_negative_zero():
+    """With no successes the lower bound is a plain 0, never -0.0."""
+    lower, upper = wilson(0, 56)
+    assert lower == 0.0 and math.copysign(1.0, lower) == 1.0
+    assert wilson(9, 9)[1] <= 1.0

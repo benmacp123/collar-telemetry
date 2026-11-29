@@ -1,0 +1,2702 @@
+{
+  "set": "storks",
+  "title": "Held-out storks",
+  "kind": "fresh",
+  "mark_hours": 106.1,
+  "populations": {
+    "storks-rheinland-pfalz": {
+      "deployments": 109,
+      "animal_months": 1683.2,
+      "watch": 915,
+      "chosen": 731,
+      "load_all": 0.544,
+      "load_chosen": 0.434,
+      "load_chosen_by_bird": [
+        0.318041,
+        0.523519
+      ],
+      "false": 873,
+      "never_resolved": 0,
+      "clear_median_hours": 23.88,
+      "carcass_deaths": 28,
+      "carcass_detected": 28,
+      "rate_at_mark": 1.0,
+      "precision": 0.039,
+      "precision_by_bird": [
+        0.022798,
+        0.068474
+      ]
+    },
+    "storks-vorarlberg": {
+      "deployments": 27,
+      "animal_months": 564.6,
+      "watch": 274,
+      "chosen": 235,
+      "load_all": 0.485,
+      "load_chosen": 0.416,
+      "load_chosen_by_bird": [
+        0.174899,
+        0.566702
+      ],
+      "false": 264,
+      "never_resolved": 0,
+      "clear_median_hours": 22.0,
+      "carcass_deaths": 8,
+      "carcass_detected": 8,
+      "rate_at_mark": 1.0,
+      "precision": 0.033,
+      "precision_by_bird": [
+        0.011363,
+        0.122454
+      ]
+    },
+    "storks-oberschwaben": {
+      "deployments": 18,
+      "animal_months": 536.0,
+      "watch": 323,
+      "chosen": 291,
+      "load_all": 0.603,
+      "load_chosen": 0.543,
+      "load_chosen_by_bird": [
+        0.369983,
+        0.676905
+      ],
+      "false": 315,
+      "never_resolved": 2,
+      "clear_median_hours": 27.0,
+      "carcass_deaths": 7,
+      "carcass_detected": 7,
+      "rate_at_mark": 0.857,
+      "precision": 0.022,
+      "precision_by_bird": [
+        0.006507,
+        0.08547
+      ]
+    }
+  },
+  "population_cues": {
+    "storks-rheinland-pfalz": {
+      "fix_rate": {
+        "variant": "14d/drop/matched-hours",
+        "cut": 1.0,
+        "true": {
+          "total": 27,
+          "undefined": 6,
+          "passing": 21,
+          "share": 0.777778
+        },
+        "false": {
+          "total": 750,
+          "undefined": 86,
+          "passing": 484,
+          "share": 0.645333
+        },
+        "precision": 0.041584,
+        "wilson": [
+          0.027357,
+          0.062733
+        ],
+        "ratio": 1.205
+      },
+      "acceleration": {
+        "cut": 10.0,
+        "true": {
+          "total": 29,
+          "undefined": 4,
+          "passing": 22,
+          "share": 0.758621
+        },
+        "false": {
+          "total": 725,
+          "undefined": 111,
+          "passing": 476,
+          "share": 0.656552
+        },
+        "precision": 0.044177,
+        "wilson": [
+          0.029352,
+          0.06598
+        ],
+        "ratio": 1.155
+      }
+    },
+    "storks-vorarlberg": {
+      "fix_rate": {
+        "variant": "14d/drop/matched-hours",
+        "cut": 1.0,
+        "true": {
+          "total": 8,
+          "undefined": 1,
+          "passing": 4,
+          "share": 0.5
+        },
+        "false": {
+          "total": 226,
+          "undefined": 25,
+          "passing": 127,
+          "share": 0.561947
+        },
+        "precision": 0.030534,
+        "wilson": [
+          0.011937,
+          0.075882
+        ],
+        "ratio": 0.89
+      },
+      "acceleration": {
+        "cut": 10.0,
+        "true": {
+          "total": 9,
+          "undefined": 0,
+          "passing": 8,
+          "share": 0.888889
+        },
+        "false": {
+          "total": 243,
+          "undefined": 8,
+          "passing": 31,
+          "share": 0.127572
+        },
+        "precision": 0.205128,
+        "wilson": [
+          0.107796,
+          0.355343
+        ],
+        "ratio": 6.968
+      }
+    },
+    "storks-oberschwaben": {
+      "fix_rate": {
+        "variant": "14d/drop/matched-hours",
+        "cut": 1.0,
+        "true": {
+          "total": 6,
+          "undefined": 1,
+          "passing": 4,
+          "share": 0.666667
+        },
+        "false": {
+          "total": 230,
+          "undefined": 16,
+          "passing": 151,
+          "share": 0.656522
+        },
+        "precision": 0.025806,
+        "wilson": [
+          0.01008,
+          0.06447
+        ],
+        "ratio": 1.015
+      },
+      "acceleration": {
+        "cut": 10.0,
+        "true": {
+          "total": 0,
+          "undefined": 7,
+          "passing": 0,
+          "share": null
+        },
+        "false": {
+          "total": 116,
+          "undefined": 130,
+          "passing": 20,
+          "share": 0.172414
+        },
+        "precision": 0.0,
+        "wilson": [
+          0.0,
+          0.16113
+        ],
+        "ratio": null
+      }
+    }
+  },
+  "pooled": {
+    "evaluation": {
+      "deployments": 154,
+      "labels": {
+        "alive": 54,
+        "ambiguous": 9,
+        "dead": 90,
+        "dead-after-track": 1
+      },
+      "animal_months": 2783.9,
+      "load": {
+        "gap": {
+          "incidents": 1321,
+          "late_fix": 743,
+          "per_animal_month": 0.475,
+          "late_fix_per_animal_month": 0.267
+        },
+        "mortality": {
+          "incidents": 1512,
+          "late_fix": 0,
+          "per_animal_month": 0.543,
+          "late_fix_per_animal_month": 0.0
+        },
+        "movement": {
+          "incidents": 1116,
+          "late_fix": 0,
+          "per_animal_month": 0.401,
+          "late_fix_per_animal_month": 0.0
+        },
+        "potential_death": {
+          "incidents": 133,
+          "late_fix": 16,
+          "per_animal_month": 0.048,
+          "late_fix_per_animal_month": 0.006
+        }
+      },
+      "false_mortality": {
+        "incidents": 1452,
+        "per_animal_month": 0.522
+      },
+      "mortality": {
+        "deaths": 43,
+        "detected": 43,
+        "early": 15,
+        "mark_hours": 106.1,
+        "rate_at_mark": 0.977,
+        "rate_at_mark_200m": 0.977
+      },
+      "precision": {
+        "mortality": {
+          "true": 51,
+          "false": 1452,
+          "ambiguous": 9,
+          "tag-event": 0,
+          "judged": 1503,
+          "correct": 51,
+          "precision": 0.034,
+          "death_precision": 0.034,
+          "wilson": [
+            0.025902,
+            0.044339
+          ],
+          "bootstrap": [
+            0.021927,
+            0.054517
+          ],
+          "cases": 43,
+          "ceiling": 0.028763
+        },
+        "potential_death": {
+          "true": 47,
+          "false": 78,
+          "ambiguous": 8,
+          "tag-event": 0,
+          "judged": 125,
+          "correct": 47,
+          "precision": 0.376,
+          "death_precision": 0.376,
+          "wilson": [
+            0.295976,
+            0.463419
+          ],
+          "bootstrap": [
+            0.272108,
+            0.5
+          ],
+          "cases": 43,
+          "ceiling": 0.355372
+        },
+        "gap": {
+          "true": 97,
+          "false": 1213,
+          "ambiguous": 11,
+          "tag-event": 0,
+          "judged": 1310,
+          "correct": 97,
+          "precision": 0.074,
+          "death_precision": 0.074,
+          "wilson": [
+            0.061078,
+            0.089505
+          ],
+          "bootstrap": [
+            0.049383,
+            0.115308
+          ],
+          "cases": 90,
+          "ceiling": 0.069071
+        }
+      },
+      "random_precision": 0.0096,
+      "random_precision_tags": 0.0096,
+      "false_mortality_by": {
+        "by_deployment": [
+          {
+            "name": "219402590",
+            "animal_months": 148.7,
+            "true": 0,
+            "false": 122,
+            "false_per_animal_month": 0.82
+          },
+          {
+            "name": "929589150",
+            "animal_months": 124.6,
+            "true": 0,
+            "false": 101,
+            "false_per_animal_month": 0.81
+          },
+          {
+            "name": "173673538",
+            "animal_months": 124.6,
+            "true": 0,
+            "false": 100,
+            "false_per_animal_month": 0.803
+          },
+          {
+            "name": "929589217",
+            "animal_months": 100.5,
+            "true": 0,
+            "false": 84,
+            "false_per_animal_month": 0.836
+          },
+          {
+            "name": "929589151",
+            "animal_months": 124.7,
+            "true": 0,
+            "false": 79,
+            "false_per_animal_month": 0.634
+          },
+          {
+            "name": "173673476",
+            "animal_months": 124.6,
+            "true": 0,
+            "false": 76,
+            "false_per_animal_month": 0.61
+          },
+          {
+            "name": "219392295",
+            "animal_months": 136.5,
+            "true": 0,
+            "false": 69,
+            "false_per_animal_month": 0.505
+          },
+          {
+            "name": "929589247",
+            "animal_months": 89.5,
+            "true": 0,
+            "false": 64,
+            "false_per_animal_month": 0.715
+          },
+          {
+            "name": "929589216",
+            "animal_months": 100.5,
+            "true": 0,
+            "false": 62,
+            "false_per_animal_month": 0.617
+          },
+          {
+            "name": "929589147",
+            "animal_months": 124.6,
+            "true": 0,
+            "false": 60,
+            "false_per_animal_month": 0.481
+          },
+          {
+            "name": "929589226",
+            "animal_months": 100.5,
+            "true": 0,
+            "false": 48,
+            "false_per_animal_month": 0.478
+          },
+          {
+            "name": "1995800133",
+            "animal_months": 55.6,
+            "true": 0,
+            "false": 47,
+            "false_per_animal_month": 0.845
+          },
+          {
+            "name": "219402541",
+            "animal_months": 91.7,
+            "true": 0,
+            "false": 41,
+            "false_per_animal_month": 0.447
+          },
+          {
+            "name": "929589246",
+            "animal_months": 58.4,
+            "true": 0,
+            "false": 32,
+            "false_per_animal_month": 0.548
+          },
+          {
+            "name": "219396112",
+            "animal_months": 63.7,
+            "true": 0,
+            "false": 27,
+            "false_per_animal_month": 0.424
+          },
+          {
+            "name": "929589258",
+            "animal_months": 72.6,
+            "true": 0,
+            "false": 21,
+            "false_per_animal_month": 0.289
+          },
+          {
+            "name": "219394244",
+            "animal_months": 27.5,
+            "true": 1,
+            "false": 18,
+            "false_per_animal_month": 0.655
+          },
+          {
+            "name": "930962903",
+            "animal_months": 29.3,
+            "true": 0,
+            "false": 17,
+            "false_per_animal_month": 0.581
+          },
+          {
+            "name": "930964424",
+            "animal_months": 32.4,
+            "true": 0,
+            "false": 16,
+            "false_per_animal_month": 0.494
+          },
+          {
+            "name": "1585117198",
+            "animal_months": 44.8,
+            "true": 0,
+            "false": 13,
+            "false_per_animal_month": 0.29
+          },
+          {
+            "name": "2847777618",
+            "animal_months": 40.5,
+            "true": 0,
+            "false": 13,
+            "false_per_animal_month": 0.321
+          },
+          {
+            "name": "929589178",
+            "animal_months": 16.3,
+            "true": 0,
+            "false": 13,
+            "false_per_animal_month": 0.799
+          },
+          {
+            "name": "929589144",
+            "animal_months": 28.4,
+            "true": 0,
+            "false": 12,
+            "false_per_animal_month": 0.422
+          },
+          {
+            "name": "2165006605",
+            "animal_months": 51.9,
+            "true": 1,
+            "false": 11,
+            "false_per_animal_month": 0.212
+          },
+          {
+            "name": "929589116",
+            "animal_months": 49.6,
+            "true": 0,
+            "false": 11,
+            "false_per_animal_month": 0.222
+          },
+          {
+            "name": "2165008013",
+            "animal_months": 10.5,
+            "true": 0,
+            "false": 10,
+            "false_per_animal_month": 0.953
+          },
+          {
+            "name": "219398195",
+            "animal_months": 12.3,
+            "true": 0,
+            "false": 10,
+            "false_per_animal_month": 0.812
+          },
+          {
+            "name": "929589197",
+            "animal_months": 14.7,
+            "true": 0,
+            "false": 10,
+            "false_per_animal_month": 0.681
+          },
+          {
+            "name": "218610326",
+            "animal_months": 13.5,
+            "true": 0,
+            "false": 7,
+            "false_per_animal_month": 0.517
+          },
+          {
+            "name": "929589132",
+            "animal_months": 3.0,
+            "true": 1,
+            "false": 7,
+            "false_per_animal_month": 2.339
+          },
+          {
+            "name": "929589194",
+            "animal_months": 29.3,
+            "true": 0,
+            "false": 7,
+            "false_per_animal_month": 0.239
+          },
+          {
+            "name": "929589158",
+            "animal_months": 27.4,
+            "true": 1,
+            "false": 6,
+            "false_per_animal_month": 0.219
+          },
+          {
+            "name": "929589221",
+            "animal_months": 28.3,
+            "true": 0,
+            "false": 6,
+            "false_per_animal_month": 0.212
+          },
+          {
+            "name": "2165007151",
+            "animal_months": 8.7,
+            "true": 1,
+            "false": 5,
+            "false_per_animal_month": 0.574
+          },
+          {
+            "name": "929589128",
+            "animal_months": 2.2,
+            "true": 0,
+            "false": 5,
+            "false_per_animal_month": 2.269
+          },
+          {
+            "name": "929589148",
+            "animal_months": 12.3,
+            "true": 0,
+            "false": 5,
+            "false_per_animal_month": 0.406
+          },
+          {
+            "name": "929589257",
+            "animal_months": 5.5,
+            "true": 0,
+            "false": 5,
+            "false_per_animal_month": 0.917
+          },
+          {
+            "name": "1585124269",
+            "animal_months": 28.6,
+            "true": 0,
+            "false": 4,
+            "false_per_animal_month": 0.14
+          },
+          {
+            "name": "2165009543",
+            "animal_months": 16.3,
+            "true": 1,
+            "false": 4,
+            "false_per_animal_month": 0.246
+          },
+          {
+            "name": "218608860",
+            "animal_months": 5.0,
+            "true": 1,
+            "false": 4,
+            "false_per_animal_month": 0.8
+          },
+          {
+            "name": "2847779390",
+            "animal_months": 15.0,
+            "true": 0,
+            "false": 4,
+            "false_per_animal_month": 0.266
+          },
+          {
+            "name": "929589098",
+            "animal_months": 2.9,
+            "true": 0,
+            "false": 4,
+            "false_per_animal_month": 1.371
+          },
+          {
+            "name": "929589118",
+            "animal_months": 14.5,
+            "true": 0,
+            "false": 4,
+            "false_per_animal_month": 0.275
+          },
+          {
+            "name": "929589155",
+            "animal_months": 6.7,
+            "true": 0,
+            "false": 4,
+            "false_per_animal_month": 0.595
+          },
+          {
+            "name": "929589174",
+            "animal_months": 12.9,
+            "true": 1,
+            "false": 4,
+            "false_per_animal_month": 0.31
+          },
+          {
+            "name": "929589187",
+            "animal_months": 6.0,
+            "true": 1,
+            "false": 4,
+            "false_per_animal_month": 0.672
+          },
+          {
+            "name": "929589190",
+            "animal_months": 11.3,
+            "true": 1,
+            "false": 4,
+            "false_per_animal_month": 0.356
+          },
+          {
+            "name": "929589203",
+            "animal_months": 2.5,
+            "true": 0,
+            "false": 4,
+            "false_per_animal_month": 1.602
+          },
+          {
+            "name": "929589227",
+            "animal_months": 9.9,
+            "true": 1,
+            "false": 4,
+            "false_per_animal_month": 0.405
+          },
+          {
+            "name": "212097578",
+            "animal_months": 2.6,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 1.168
+          },
+          {
+            "name": "219397778",
+            "animal_months": 2.7,
+            "true": 1,
+            "false": 3,
+            "false_per_animal_month": 1.112
+          },
+          {
+            "name": "219398833",
+            "animal_months": 2.8,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 1.073
+          },
+          {
+            "name": "219402359",
+            "animal_months": 19.5,
+            "true": 1,
+            "false": 3,
+            "false_per_animal_month": 0.154
+          },
+          {
+            "name": "2847772261",
+            "animal_months": 9.1,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.328
+          },
+          {
+            "name": "4000654086",
+            "animal_months": 5.0,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.598
+          },
+          {
+            "name": "929589106",
+            "animal_months": 10.7,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.28
+          },
+          {
+            "name": "929589113",
+            "animal_months": 2.9,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 1.03
+          },
+          {
+            "name": "929589114",
+            "animal_months": 3.0,
+            "true": 1,
+            "false": 3,
+            "false_per_animal_month": 1.014
+          },
+          {
+            "name": "929589134",
+            "animal_months": 9.6,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.313
+          },
+          {
+            "name": "929589136",
+            "animal_months": 1.9,
+            "true": 1,
+            "false": 3,
+            "false_per_animal_month": 1.6
+          },
+          {
+            "name": "929589141",
+            "animal_months": 1.9,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 1.6
+          },
+          {
+            "name": "929589157",
+            "animal_months": 29.3,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.102
+          },
+          {
+            "name": "929589165",
+            "animal_months": 26.3,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.114
+          },
+          {
+            "name": "929589180",
+            "animal_months": 4.8,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.629
+          },
+          {
+            "name": "929589184",
+            "animal_months": 3.6,
+            "true": 1,
+            "false": 3,
+            "false_per_animal_month": 0.845
+          },
+          {
+            "name": "929589193",
+            "animal_months": 5.6,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.533
+          },
+          {
+            "name": "929589255",
+            "animal_months": 9.2,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.326
+          },
+          {
+            "name": "929589266",
+            "animal_months": 5.5,
+            "true": 1,
+            "false": 3,
+            "false_per_animal_month": 0.547
+          },
+          {
+            "name": "929589269",
+            "animal_months": 17.1,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 0.176
+          },
+          {
+            "name": "929589270",
+            "animal_months": 1.3,
+            "true": 0,
+            "false": 3,
+            "false_per_animal_month": 2.339
+          },
+          {
+            "name": "173673968",
+            "animal_months": 3.1,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.646
+          },
+          {
+            "name": "2165005882",
+            "animal_months": 30.6,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.065
+          },
+          {
+            "name": "2165010917",
+            "animal_months": 16.6,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.121
+          },
+          {
+            "name": "2847723026",
+            "animal_months": 4.2,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.475
+          },
+          {
+            "name": "3234728232",
+            "animal_months": 6.6,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.301
+          },
+          {
+            "name": "929589099",
+            "animal_months": 1.2,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 1.602
+          },
+          {
+            "name": "929589101",
+            "animal_months": 10.2,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.197
+          },
+          {
+            "name": "929589120",
+            "animal_months": 5.6,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.358
+          },
+          {
+            "name": "929589121",
+            "animal_months": 2.7,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.742
+          },
+          {
+            "name": "929589124",
+            "animal_months": 2.4,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.822
+          },
+          {
+            "name": "929589126",
+            "animal_months": 2.2,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.894
+          },
+          {
+            "name": "929589133",
+            "animal_months": 3.9,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.509
+          },
+          {
+            "name": "929589137",
+            "animal_months": 5.3,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.38
+          },
+          {
+            "name": "929589140",
+            "animal_months": 1.9,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 1.077
+          },
+          {
+            "name": "929589142",
+            "animal_months": 7.8,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.258
+          },
+          {
+            "name": "929589143",
+            "animal_months": 3.1,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.639
+          },
+          {
+            "name": "929589164",
+            "animal_months": 1.6,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 1.231
+          },
+          {
+            "name": "929589173",
+            "animal_months": 3.0,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.659
+          },
+          {
+            "name": "929589182",
+            "animal_months": 2.4,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.845
+          },
+          {
+            "name": "929589191",
+            "animal_months": 3.6,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.552
+          },
+          {
+            "name": "929589198",
+            "animal_months": 2.5,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.795
+          },
+          {
+            "name": "929589208",
+            "animal_months": 4.6,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.438
+          },
+          {
+            "name": "929589212",
+            "animal_months": 2.4,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.818
+          },
+          {
+            "name": "929589220",
+            "animal_months": 3.4,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.596
+          },
+          {
+            "name": "929589223",
+            "animal_months": 5.6,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 0.355
+          },
+          {
+            "name": "929589225",
+            "animal_months": 1.2,
+            "true": 0,
+            "false": 2,
+            "false_per_animal_month": 1.719
+          },
+          {
+            "name": "929589262",
+            "animal_months": 15.3,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.131
+          },
+          {
+            "name": "929589263",
+            "animal_months": 11.3,
+            "true": 1,
+            "false": 2,
+            "false_per_animal_month": 0.177
+          },
+          {
+            "name": "1585113621",
+            "animal_months": 2.4,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.417
+          },
+          {
+            "name": "1585123092",
+            "animal_months": 2.3,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.434
+          },
+          {
+            "name": "2165008604",
+            "animal_months": 1.2,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.862
+          },
+          {
+            "name": "2165010477",
+            "animal_months": 3.6,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.279
+          },
+          {
+            "name": "218612733",
+            "animal_months": 0.9,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 1.167
+          },
+          {
+            "name": "219391942",
+            "animal_months": 0.8,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 1.234
+          },
+          {
+            "name": "219396769",
+            "animal_months": 2.4,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.416
+          },
+          {
+            "name": "219398904",
+            "animal_months": 3.7,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.269
+          },
+          {
+            "name": "219401571",
+            "animal_months": 1.1,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.931
+          },
+          {
+            "name": "2847776026",
+            "animal_months": 2.6,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.38
+          },
+          {
+            "name": "3234728226",
+            "animal_months": 2.3,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.44
+          },
+          {
+            "name": "3234728227",
+            "animal_months": 3.5,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.284
+          },
+          {
+            "name": "3234728229",
+            "animal_months": 5.7,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.177
+          },
+          {
+            "name": "929589105",
+            "animal_months": 2.1,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.471
+          },
+          {
+            "name": "929589107",
+            "animal_months": 1.8,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.565
+          },
+          {
+            "name": "929589108",
+            "animal_months": 2.6,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.385
+          },
+          {
+            "name": "929589111",
+            "animal_months": 8.8,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.113
+          },
+          {
+            "name": "929589112",
+            "animal_months": 9.6,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.104
+          },
+          {
+            "name": "929589119",
+            "animal_months": 1.3,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.779
+          },
+          {
+            "name": "929589152",
+            "animal_months": 6.9,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.146
+          },
+          {
+            "name": "929589153",
+            "animal_months": 4.5,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.221
+          },
+          {
+            "name": "929589161",
+            "animal_months": 6.7,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.15
+          },
+          {
+            "name": "929589162",
+            "animal_months": 2.1,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.481
+          },
+          {
+            "name": "929589170",
+            "animal_months": 5.6,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.178
+          },
+          {
+            "name": "929589176",
+            "animal_months": 0.9,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 1.117
+          },
+          {
+            "name": "929589179",
+            "animal_months": 1.9,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.531
+          },
+          {
+            "name": "929589186",
+            "animal_months": 3.2,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.313
+          },
+          {
+            "name": "929589188",
+            "animal_months": 8.4,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.119
+          },
+          {
+            "name": "929589196",
+            "animal_months": 3.1,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.319
+          },
+          {
+            "name": "929589199",
+            "animal_months": 2.3,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.433
+          },
+          {
+            "name": "929589200",
+            "animal_months": 12.1,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.083
+          },
+          {
+            "name": "929589206",
+            "animal_months": 3.3,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.303
+          },
+          {
+            "name": "929589214",
+            "animal_months": 1.9,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.517
+          },
+          {
+            "name": "929589222",
+            "animal_months": 2.7,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.374
+          },
+          {
+            "name": "929589249",
+            "animal_months": 2.9,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.346
+          },
+          {
+            "name": "929589250",
+            "animal_months": 2.5,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.396
+          },
+          {
+            "name": "929589251",
+            "animal_months": 2.6,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.385
+          },
+          {
+            "name": "929589252",
+            "animal_months": 4.5,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.22
+          },
+          {
+            "name": "929589254",
+            "animal_months": 11.6,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.086
+          },
+          {
+            "name": "929589256",
+            "animal_months": 1.7,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.596
+          },
+          {
+            "name": "929589260",
+            "animal_months": 1.6,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.608
+          },
+          {
+            "name": "929589261",
+            "animal_months": 2.5,
+            "true": 1,
+            "false": 1,
+            "false_per_animal_month": 0.395
+          },
+          {
+            "name": "929589264",
+            "animal_months": 3.5,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.289
+          },
+          {
+            "name": "929589265",
+            "animal_months": 2.7,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.373
+          },
+          {
+            "name": "929589268",
+            "animal_months": 2.1,
+            "true": 0,
+            "false": 1,
+            "false_per_animal_month": 0.469
+          }
+        ],
+        "by_taxon": [
+          {
+            "name": "Ciconia ciconia",
+            "animal_months": 2783.9,
+            "true": 51,
+            "false": 1452,
+            "false_per_animal_month": 0.522
+          }
+        ]
+      },
+      "mortality_clear": {
+        "false": 1452,
+        "never_resolved": 2,
+        "median_hours": 24.0
+      },
+      "potential_death": {
+        "deaths": 43,
+        "detected": 39,
+        "rate_at_mark": 0.465
+      },
+      "first_alert": {
+        "deaths": 43,
+        "detected": 43,
+        "rate_at_mark": 0.977,
+        "median_delay_hours": 28.0
+      },
+      "gap_on_deaths": {
+        "deaths": 47,
+        "detected": 46,
+        "median_delay_hours": 38.0
+      },
+      "both_detectors": 47,
+      "deaths": [
+        {
+          "deployment_id": "929589099",
+          "carcass": true,
+          "still_hours": 73.0,
+          "still_hours_200m": 73.0,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 111.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589103",
+          "carcass": false,
+          "still_hours": 4.0,
+          "still_hours_200m": 51.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 42.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589105",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.33,
+          "first_alert_delay_hours": 37.33
+        },
+        {
+          "deployment_id": "929589107",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.98,
+          "first_alert_delay_hours": 37.98
+        },
+        {
+          "deployment_id": "929589111",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 37.99
+        },
+        {
+          "deployment_id": "929589112",
+          "carcass": true,
+          "still_hours": 170.0,
+          "still_hours_200m": 197.0,
+          "mortality_delay_hours": 6.95,
+          "early": false,
+          "mortality_delay_hours_200m": 33.95,
+          "potential_death_delay_hours": 208.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 6.95
+        },
+        {
+          "deployment_id": "929589114",
+          "carcass": true,
+          "still_hours": 53.7,
+          "still_hours_200m": 60.0,
+          "mortality_delay_hours": 29.13,
+          "early": false,
+          "mortality_delay_hours_200m": 35.38,
+          "potential_death_delay_hours": 91.75,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 29.13
+        },
+        {
+          "deployment_id": "929589118",
+          "carcass": false,
+          "still_hours": 2.0,
+          "still_hours_200m": 2.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 40.0
+        },
+        {
+          "deployment_id": "929589119",
+          "carcass": false,
+          "still_hours": 6.0,
+          "still_hours_200m": 9.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 43.99,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589120",
+          "carcass": true,
+          "still_hours": 559.0,
+          "still_hours_200m": 561.0,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 30.0,
+          "potential_death_delay_hours": 597.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589121",
+          "carcass": true,
+          "still_hours": 51.0,
+          "still_hours_200m": 51.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 89.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589122",
+          "carcass": true,
+          "still_hours": 117.0,
+          "still_hours_200m": 117.0,
+          "mortality_delay_hours": 27.86,
+          "early": false,
+          "mortality_delay_hours_200m": 27.86,
+          "potential_death_delay_hours": 155.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 27.86
+        },
+        {
+          "deployment_id": "929589126",
+          "carcass": false,
+          "still_hours": 4.0,
+          "still_hours_200m": 15.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 42.0
+        },
+        {
+          "deployment_id": "929589128",
+          "carcass": false,
+          "still_hours": 7.0,
+          "still_hours_200m": 7.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 44.98
+        },
+        {
+          "deployment_id": "929589132",
+          "carcass": true,
+          "still_hours": 97.0,
+          "still_hours_200m": 97.0,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 135.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589136",
+          "carcass": true,
+          "still_hours": 66.0,
+          "still_hours_200m": 66.0,
+          "mortality_delay_hours": 27.99,
+          "early": false,
+          "mortality_delay_hours_200m": 27.99,
+          "potential_death_delay_hours": 103.99,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 27.99
+        },
+        {
+          "deployment_id": "929589137",
+          "carcass": true,
+          "still_hours": 105.3,
+          "still_hours_200m": 105.3,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 143.0,
+          "gap_delay_hours": 37.74,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589138",
+          "carcass": false,
+          "still_hours": 22.0,
+          "still_hours_200m": 279.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 60.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589143",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "929589157",
+          "carcass": false,
+          "still_hours": 4.0,
+          "still_hours_200m": 4.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 42.0
+        },
+        {
+          "deployment_id": "929589158",
+          "carcass": true,
+          "still_hours": 96.0,
+          "still_hours_200m": 103.5,
+          "mortality_delay_hours": 67.99,
+          "early": false,
+          "mortality_delay_hours_200m": 75.49,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": null,
+          "first_alert_delay_hours": 67.99
+        },
+        {
+          "deployment_id": "929589161",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "929589164",
+          "carcass": true,
+          "still_hours": 65.0,
+          "still_hours_200m": 99.7,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 103.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589165",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 37.99
+        },
+        {
+          "deployment_id": "929589168",
+          "carcass": true,
+          "still_hours": 296.8,
+          "still_hours_200m": 296.8,
+          "mortality_delay_hours": 28.75,
+          "early": false,
+          "mortality_delay_hours_200m": 28.75,
+          "potential_death_delay_hours": 334.75,
+          "gap_delay_hours": 37.98,
+          "first_alert_delay_hours": 28.75
+        },
+        {
+          "deployment_id": "929589173",
+          "carcass": false,
+          "still_hours": 3.0,
+          "still_hours_200m": 4.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 40.99
+        },
+        {
+          "deployment_id": "929589174",
+          "carcass": true,
+          "still_hours": 271.0,
+          "still_hours_200m": 278.0,
+          "mortality_delay_hours": 30.99,
+          "early": false,
+          "mortality_delay_hours_200m": 38.0,
+          "potential_death_delay_hours": 92.99,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 30.99
+        },
+        {
+          "deployment_id": "929589175",
+          "carcass": true,
+          "still_hours": 501.5,
+          "still_hours_200m": 501.5,
+          "mortality_delay_hours": 28.5,
+          "early": false,
+          "mortality_delay_hours_200m": 28.5,
+          "potential_death_delay_hours": 500.5,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 28.5
+        },
+        {
+          "deployment_id": "929589178",
+          "carcass": false,
+          "still_hours": 2.0,
+          "still_hours_200m": 2.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 45.0,
+          "first_alert_delay_hours": 47.0
+        },
+        {
+          "deployment_id": "929589180",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": null,
+          "first_alert_delay_hours": null
+        },
+        {
+          "deployment_id": "929589184",
+          "carcass": true,
+          "still_hours": 126.0,
+          "still_hours_200m": 126.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 163.99,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589187",
+          "carcass": true,
+          "still_hours": 108.0,
+          "still_hours_200m": 123.0,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 43.0,
+          "potential_death_delay_hours": 146.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589188",
+          "carcass": true,
+          "still_hours": 519.0,
+          "still_hours_200m": 519.0,
+          "mortality_delay_hours": 87.0,
+          "early": false,
+          "mortality_delay_hours_200m": 87.0,
+          "potential_death_delay_hours": 87.0,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 53.0
+        },
+        {
+          "deployment_id": "929589190",
+          "carcass": true,
+          "still_hours": 461.0,
+          "still_hours_200m": 461.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 499.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589191",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "929589194",
+          "carcass": false,
+          "still_hours": 7.0,
+          "still_hours_200m": 7.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 45.0
+        },
+        {
+          "deployment_id": "929589196",
+          "carcass": true,
+          "still_hours": 337.0,
+          "still_hours_200m": 337.0,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 135.0,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589198",
+          "carcass": true,
+          "still_hours": 31.0,
+          "still_hours_200m": 31.0,
+          "mortality_delay_hours": 34.0,
+          "early": false,
+          "mortality_delay_hours_200m": 34.0,
+          "potential_death_delay_hours": 69.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 34.0
+        },
+        {
+          "deployment_id": "929589199",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "929589200",
+          "carcass": false,
+          "still_hours": 13.0,
+          "still_hours_200m": 13.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 51.0
+        },
+        {
+          "deployment_id": "929589203",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.98,
+          "first_alert_delay_hours": 13.98
+        },
+        {
+          "deployment_id": "929589206",
+          "carcass": true,
+          "still_hours": 241.0,
+          "still_hours_200m": 241.0,
+          "mortality_delay_hours": 29.0,
+          "early": false,
+          "mortality_delay_hours_200m": 29.0,
+          "potential_death_delay_hours": 279.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 29.0
+        },
+        {
+          "deployment_id": "929589212",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 37.99
+        },
+        {
+          "deployment_id": "929589214",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": 0.99,
+          "early": false,
+          "mortality_delay_hours_200m": 0.99,
+          "potential_death_delay_hours": 37.99,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 0.99
+        },
+        {
+          "deployment_id": "929589215",
+          "carcass": false,
+          "still_hours": 1.0,
+          "still_hours_200m": 1.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 39.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589222",
+          "carcass": true,
+          "still_hours": 31.0,
+          "still_hours_200m": 124.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 50.13,
+          "potential_death_delay_hours": 69.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589227",
+          "carcass": true,
+          "still_hours": 36.0,
+          "still_hours_200m": 36.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 73.99,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589249",
+          "carcass": false,
+          "still_hours": 4.0,
+          "still_hours_200m": 4.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 42.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589251",
+          "carcass": true,
+          "still_hours": 25.0,
+          "still_hours_200m": 25.0,
+          "mortality_delay_hours": 29.0,
+          "early": false,
+          "mortality_delay_hours_200m": 29.0,
+          "potential_death_delay_hours": 63.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 29.0
+        },
+        {
+          "deployment_id": "929589252",
+          "carcass": false,
+          "still_hours": 1.0,
+          "still_hours_200m": 2.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.98,
+          "first_alert_delay_hours": 39.0
+        },
+        {
+          "deployment_id": "929589256",
+          "carcass": true,
+          "still_hours": 55.0,
+          "still_hours_200m": 125.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 29.0,
+          "potential_death_delay_hours": 93.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589260",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "929589261",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 32.0,
+          "mortality_delay_hours": 4.03,
+          "early": false,
+          "mortality_delay_hours_200m": 36.03,
+          "potential_death_delay_hours": 38.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 4.03
+        },
+        {
+          "deployment_id": "929589262",
+          "carcass": true,
+          "still_hours": 221.0,
+          "still_hours_200m": 221.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 259.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589263",
+          "carcass": true,
+          "still_hours": 53.0,
+          "still_hours_200m": 625.2,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 52.0,
+          "potential_death_delay_hours": 0.0,
+          "gap_delay_hours": 37.76,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589266",
+          "carcass": true,
+          "still_hours": 178.4,
+          "still_hours_200m": 178.4,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 0.0,
+          "gap_delay_hours": 37.64,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589268",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "929589269",
+          "carcass": false,
+          "still_hours": 11.0,
+          "still_hours_200m": 11.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 49.0
+        },
+        {
+          "deployment_id": "929589270",
+          "carcass": false,
+          "still_hours": 10.0,
+          "still_hours_200m": 10.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 48.0
+        },
+        {
+          "deployment_id": "930966506",
+          "carcass": false,
+          "still_hours": 7.0,
+          "still_hours_200m": 7.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 45.0
+        },
+        {
+          "deployment_id": "938737579",
+          "carcass": false,
+          "still_hours": 2.0,
+          "still_hours_200m": 2.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 40.0
+        },
+        {
+          "deployment_id": "1585113621",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 37.99
+        },
+        {
+          "deployment_id": "1585124269",
+          "carcass": false,
+          "still_hours": 3.0,
+          "still_hours_200m": 3.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 41.0
+        },
+        {
+          "deployment_id": "173673968",
+          "carcass": true,
+          "still_hours": 29.0,
+          "still_hours_200m": 29.0,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 67.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "173674041",
+          "carcass": true,
+          "still_hours": 55.0,
+          "still_hours_200m": 55.0,
+          "mortality_delay_hours": 27.81,
+          "early": false,
+          "mortality_delay_hours_200m": 27.81,
+          "potential_death_delay_hours": 93.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 27.81
+        },
+        {
+          "deployment_id": "2165005882",
+          "carcass": true,
+          "still_hours": 116.1,
+          "still_hours_200m": 116.1,
+          "mortality_delay_hours": 28.2,
+          "early": false,
+          "mortality_delay_hours_200m": 28.2,
+          "potential_death_delay_hours": 154.0,
+          "gap_delay_hours": 37.91,
+          "first_alert_delay_hours": 28.2
+        },
+        {
+          "deployment_id": "2165006605",
+          "carcass": true,
+          "still_hours": 6725.3,
+          "still_hours_200m": 6725.3,
+          "mortality_delay_hours": 28.98,
+          "early": false,
+          "mortality_delay_hours_200m": 28.98,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": null,
+          "first_alert_delay_hours": 28.98
+        },
+        {
+          "deployment_id": "2165007151",
+          "carcass": true,
+          "still_hours": 48.0,
+          "still_hours_200m": 48.0,
+          "mortality_delay_hours": 33.99,
+          "early": false,
+          "mortality_delay_hours_200m": 33.99,
+          "potential_death_delay_hours": 85.99,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 33.99
+        },
+        {
+          "deployment_id": "2165008013",
+          "carcass": false,
+          "still_hours": 9.0,
+          "still_hours_200m": 13.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 46.99
+        },
+        {
+          "deployment_id": "2165008604",
+          "carcass": false,
+          "still_hours": 5.0,
+          "still_hours_200m": 5.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 42.99
+        },
+        {
+          "deployment_id": "2165009543",
+          "carcass": true,
+          "still_hours": 69.0,
+          "still_hours_200m": 69.0,
+          "mortality_delay_hours": 28.36,
+          "early": false,
+          "mortality_delay_hours_200m": 28.36,
+          "potential_death_delay_hours": 107.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.36
+        },
+        {
+          "deployment_id": "2165010477",
+          "carcass": true,
+          "still_hours": 1288.3,
+          "still_hours_200m": 1288.3,
+          "mortality_delay_hours": 28.0,
+          "early": false,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": null,
+          "first_alert_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "2165010917",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 2.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 37.99
+        },
+        {
+          "deployment_id": "2847772261",
+          "carcass": false,
+          "still_hours": 4.0,
+          "still_hours_200m": 4.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 42.0
+        },
+        {
+          "deployment_id": "2847779390",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.74,
+          "first_alert_delay_hours": 37.74
+        },
+        {
+          "deployment_id": "3234728226",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 44.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 37.98,
+          "gap_delay_hours": 37.98,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "3234728227",
+          "carcass": false,
+          "still_hours": 12.0,
+          "still_hours_200m": 26.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.99,
+          "first_alert_delay_hours": 50.0
+        },
+        {
+          "deployment_id": "3234728229",
+          "carcass": false,
+          "still_hours": 5.0,
+          "still_hours_200m": 5.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 42.99
+        },
+        {
+          "deployment_id": "3234728232",
+          "carcass": true,
+          "still_hours": 77.0,
+          "still_hours_200m": 77.0,
+          "mortality_delay_hours": 33.24,
+          "early": false,
+          "mortality_delay_hours_200m": 33.24,
+          "potential_death_delay_hours": 115.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 33.24
+        },
+        {
+          "deployment_id": "218608860",
+          "carcass": true,
+          "still_hours": 242.0,
+          "still_hours_200m": 1072.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 0.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "218612733",
+          "carcass": true,
+          "still_hours": 147.0,
+          "still_hours_200m": 218.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 28.0,
+          "potential_death_delay_hours": 185.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "219391942",
+          "carcass": false,
+          "still_hours": 8.0,
+          "still_hours_200m": 8.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 45.99
+        },
+        {
+          "deployment_id": "219394244",
+          "carcass": true,
+          "still_hours": 433.5,
+          "still_hours_200m": 625.5,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 476.5,
+          "gap_delay_hours": 42.99,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "219396112",
+          "carcass": false,
+          "still_hours": 18.0,
+          "still_hours_200m": 25.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 55.98
+        },
+        {
+          "deployment_id": "219396769",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 38.0
+        },
+        {
+          "deployment_id": "219397676",
+          "carcass": true,
+          "still_hours": 55.0,
+          "still_hours_200m": 55.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 92.99,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "219397778",
+          "carcass": true,
+          "still_hours": 28.9,
+          "still_hours_200m": 28.9,
+          "mortality_delay_hours": 28.31,
+          "early": false,
+          "mortality_delay_hours_200m": 28.31,
+          "potential_death_delay_hours": 66.91,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 28.31
+        },
+        {
+          "deployment_id": "219398195",
+          "carcass": false,
+          "still_hours": 0.0,
+          "still_hours_200m": 0.0,
+          "mortality_delay_hours": null,
+          "early": false,
+          "mortality_delay_hours_200m": null,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": 37.96,
+          "first_alert_delay_hours": 37.96
+        },
+        {
+          "deployment_id": "219398904",
+          "carcass": true,
+          "still_hours": 33.0,
+          "still_hours_200m": 81.0,
+          "mortality_delay_hours": 0.0,
+          "early": true,
+          "mortality_delay_hours_200m": 0.0,
+          "potential_death_delay_hours": 0.0,
+          "gap_delay_hours": 38.0,
+          "first_alert_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "219402359",
+          "carcass": true,
+          "still_hours": 4968.0,
+          "still_hours_200m": 4968.0,
+          "mortality_delay_hours": 123.99,
+          "early": false,
+          "mortality_delay_hours_200m": 123.99,
+          "potential_death_delay_hours": null,
+          "gap_delay_hours": null,
+          "first_alert_delay_hours": 123.99
+        }
+      ],
+      "ambiguous": [
+        {
+          "deployment_id": "929589106",
+          "still_hours": 113.6,
+          "mortality_delay_hours": 45.78
+        },
+        {
+          "deployment_id": "929589124",
+          "still_hours": 35.0,
+          "mortality_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "929589144",
+          "still_hours": 124.0,
+          "mortality_delay_hours": 3.99
+        },
+        {
+          "deployment_id": "929589179",
+          "still_hours": 25.0,
+          "mortality_delay_hours": 28.0
+        },
+        {
+          "deployment_id": "929589186",
+          "still_hours": 76.0,
+          "mortality_delay_hours": 27.33
+        },
+        {
+          "deployment_id": "929589197",
+          "still_hours": 135.0,
+          "mortality_delay_hours": 31.0
+        },
+        {
+          "deployment_id": "929589254",
+          "still_hours": 2856.0,
+          "mortality_delay_hours": 0.0
+        },
+        {
+          "deployment_id": "1585118887",
+          "still_hours": 237.0,
+          "mortality_delay_hours": 27.76
+        },
+        {
+          "deployment_id": "219392295",
+          "still_hours": 24.0,
+          "mortality_delay_hours": 0.0
+        }
+      ],
+      "tag_events": []
+    },
+    "watch_load": {
+      "incidents": 1257,
+      "animal_months": 2783.9,
+      "per_animal_month": 0.452,
+      "by_bird": [
+        0.366996,
+        0.52333
+      ]
+    },
+    "potential_load": {
+      "incidents": 133,
+      "animal_months": 2783.9,
+      "per_animal_month": 0.048,
+      "by_bird": [
+        0.036771,
+        0.063133
+      ]
+    },
+    "fix_rate": {
+      "variant": "14d/drop/matched-hours",
+      "cut": 1.0,
+      "true": {
+        "total": 41,
+        "undefined": 8,
+        "passing": 29,
+        "share": 0.707317
+      },
+      "false": {
+        "total": 1206,
+        "undefined": 127,
+        "passing": 762,
+        "share": 0.631841
+      },
+      "precision": 0.036662,
+      "wilson": [
+        0.025646,
+        0.052158
+      ],
+      "ratio": 1.119
+    },
+    "acceleration": {
+      "cut": 10.0,
+      "true": {
+        "total": 38,
+        "undefined": 11,
+        "passing": 30,
+        "share": 0.789474
+      },
+      "false": {
+        "total": 1084,
+        "undefined": 249,
+        "passing": 527,
+        "share": 0.486162
+      },
+      "precision": 0.05386,
+      "wilson": [
+        0.037985,
+        0.075847
+      ],
+      "ratio": 1.624
+    }
+  },
+  "verdicts": [
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "load",
+      "target": "at most 0.435",
+      "unit": "storks-rheinland-pfalz",
+      "value": 0.434,
+      "interval": [
+        0.318041,
+        0.523519
+      ],
+      "note": null,
+      "verdict": "met"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "load",
+      "target": "at most 0.435",
+      "unit": "storks-vorarlberg",
+      "value": 0.416,
+      "interval": [
+        0.174899,
+        0.566702
+      ],
+      "note": null,
+      "verdict": "met"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "load",
+      "target": "at most 0.435",
+      "unit": "storks-oberschwaben",
+      "value": 0.543,
+      "interval": [
+        0.369983,
+        0.676905
+      ],
+      "note": null,
+      "verdict": "missed"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "clear_hours",
+      "target": "at most 12 h",
+      "unit": "storks-rheinland-pfalz",
+      "value": 23.88,
+      "interval": null,
+      "note": "873 false alerts, 0 never resolved",
+      "verdict": "missed"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "clear_hours",
+      "target": "at most 12 h",
+      "unit": "storks-vorarlberg",
+      "value": 22.0,
+      "interval": null,
+      "note": "264 false alerts, 0 never resolved",
+      "verdict": "missed"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "clear_hours",
+      "target": "at most 12 h",
+      "unit": "storks-oberschwaben",
+      "value": 27.0,
+      "interval": null,
+      "note": "315 false alerts, 2 never resolved",
+      "verdict": "missed"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "rate_at_mark",
+      "target": "at least 80%",
+      "unit": "pooled",
+      "value": 0.977,
+      "interval": [
+        0.879407,
+        0.995883
+      ],
+      "note": "42 of 43 carcass deaths",
+      "verdict": "met"
+    },
+    {
+      "tier": "Escalated: possible death",
+      "alert": "potential_death",
+      "metric": "wilson_lower",
+      "target": "above 15%",
+      "unit": "pooled",
+      "value": 0.295976,
+      "interval": [
+        0.295976,
+        0.463419
+      ],
+      "note": "47 true of 125 judged (37.6%)",
+      "verdict": "met"
+    },
+    {
+      "tier": "Escalated: possible death",
+      "alert": "potential_death",
+      "metric": "rate_at_mark",
+      "target": "at least 50%",
+      "unit": "pooled",
+      "value": 0.465,
+      "interval": [
+        0.325108,
+        0.610846
+      ],
+      "note": "20 of 43 carcass deaths",
+      "verdict": "missed"
+    },
+    {
+      "tier": "Escalated: possible death",
+      "alert": "potential_death",
+      "metric": "load",
+      "target": "at most 0.145",
+      "unit": "pooled",
+      "value": 0.048,
+      "interval": [
+        0.036771,
+        0.063133
+      ],
+      "note": null,
+      "verdict": "met"
+    },
+    {
+      "tier": "Fix-rate cue",
+      "alert": "fix_rate",
+      "metric": "cue_precision",
+      "target": "at least 10%",
+      "unit": "pooled",
+      "value": 0.036662,
+      "interval": [
+        0.025646,
+        0.052158
+      ],
+      "note": "keeps 29 of 41 true alerts, passes 762 of 1206 false",
+      "verdict": "missed"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "scenario": "gsm",
+  "mark_hours": 106.1,
+  "cuts": [
+    0.5,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.98,
+    0.99,
+    0.995,
+    0.999
+  ],
+  "min_rate_gain": 0.1,
+  "folds": [
+    {
+      "fit_on": "storks-sw-germany",
+      "scored_on": "storks-bavaria",
+      "hazard_per_hour": 4.90674517458946e-05,
+      "transition": [
+        [
+          0.6299938898820974,
+          0.37000611011790263
+        ],
+        [
+          0.2720300391467604,
+          0.7279699608532396
+        ]
+      ],
+      "cut": null,
+      "cuts": [
+        {
+          "cut": 0.5,
+          "episodes": 2727,
+          "load": 2.104
+        },
+        {
+          "cut": 0.7,
+          "episodes": 2050,
+          "load": 1.581
+        },
+        {
+          "cut": 0.8,
+          "episodes": 1730,
+          "load": 1.335
+        },
+        {
+          "cut": 0.9,
+          "episodes": 1239,
+          "load": 0.956
+        },
+        {
+          "cut": 0.95,
+          "episodes": 948,
+          "load": 0.731
+        },
+        {
+          "cut": 0.98,
+          "episodes": 781,
+          "load": 0.602
+        },
+        {
+          "cut": 0.99,
+          "episodes": 699,
+          "load": 0.539
+        },
+        {
+          "cut": 0.995,
+          "episodes": 636,
+          "load": 0.491
+        },
+        {
+          "cut": 0.999,
+          "episodes": 509,
+          "load": 0.393
+        }
+      ],
+      "frozen": {
+        "load": {
+          "incidents": 62,
+          "animal_months": 1391.5,
+          "per_animal_month": 0.045,
+          "by_bird": [
+            0.031753,
+            0.06467
+          ]
+        },
+        "true": 28,
+        "judged": 62,
+        "precision": 0.452,
+        "wilson": [
+          0.334195,
+          0.574677
+        ],
+        "rate": {
+          "deaths": 26,
+          "flagged": 12,
+          "share": 0.462,
+          "wilson": [
+            0.287556,
+            0.645424
+          ]
+        }
+      },
+      "hmm": null,
+      "highest_cut": {
+        "cut": 0.999,
+        "load": {
+          "incidents": 439,
+          "animal_months": 1391.5,
+          "per_animal_month": 0.315,
+          "by_bird": [
+            0.169457,
+            0.488858
+          ]
+        },
+        "true": 33,
+        "judged": 439,
+        "precision": 0.075,
+        "wilson": [
+          0.054024,
+          0.103689
+        ],
+        "rate": {
+          "deaths": 26,
+          "flagged": 23,
+          "share": 0.885,
+          "wilson": [
+            0.710237,
+            0.959968
+          ]
+        }
+      },
+      "clearly_better": false
+    },
+    {
+      "fit_on": "storks-bavaria",
+      "scored_on": "storks-sw-germany",
+      "hazard_per_hour": 2.5830731218326308e-05,
+      "transition": [
+        [
+          0.6591254805431866,
+          0.34087451945681335
+        ],
+        [
+          0.30588568635204516,
+          0.6941143136479548
+        ]
+      ],
+      "cut": null,
+      "cuts": [
+        {
+          "cut": 0.5,
+          "episodes": 764,
+          "load": 0.549
+        },
+        {
+          "cut": 0.7,
+          "episodes": 674,
+          "load": 0.484
+        },
+        {
+          "cut": 0.8,
+          "episodes": 625,
+          "load": 0.449
+        },
+        {
+          "cut": 0.9,
+          "episodes": 548,
+          "load": 0.394
+        },
+        {
+          "cut": 0.95,
+          "episodes": 489,
+          "load": 0.351
+        },
+        {
+          "cut": 0.98,
+          "episodes": 433,
+          "load": 0.311
+        },
+        {
+          "cut": 0.99,
+          "episodes": 393,
+          "load": 0.282
+        },
+        {
+          "cut": 0.995,
+          "episodes": 362,
+          "load": 0.26
+        },
+        {
+          "cut": 0.999,
+          "episodes": 285,
+          "load": 0.205
+        }
+      ],
+      "frozen": {
+        "load": {
+          "incidents": 119,
+          "animal_months": 1296.3,
+          "per_animal_month": 0.092,
+          "by_bird": [
+            0.07335,
+            0.127341
+          ]
+        },
+        "true": 48,
+        "judged": 119,
+        "precision": 0.403,
+        "wilson": [
+          0.319578,
+          0.493189
+        ],
+        "rate": {
+          "deaths": 46,
+          "flagged": 13,
+          "share": 0.283,
+          "wilson": [
+            0.17324,
+            0.425488
+          ]
+        }
+      },
+      "hmm": null,
+      "highest_cut": {
+        "cut": 0.999,
+        "load": {
+          "incidents": 305,
+          "animal_months": 1296.3,
+          "per_animal_month": 0.235,
+          "by_bird": [
+            0.156571,
+            0.348563
+          ]
+        },
+        "true": 44,
+        "judged": 305,
+        "precision": 0.144,
+        "wilson": [
+          0.109252,
+          0.188123
+        ],
+        "rate": {
+          "deaths": 46,
+          "flagged": 29,
+          "share": 0.63,
+          "wilson": [
+            0.485998,
+            0.754764
+          ]
+        }
+      },
+      "clearly_better": false
+    }
+  ],
+  "clearly_better": false
+}

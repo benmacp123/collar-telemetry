@@ -4,7 +4,7 @@
 # `make help` lists them.
 
 .PHONY: help install setup test lint format format-check profile replay \
-	evaluate results score score-fresh sweep sweep-storks stillness bouts fledging sparse-gate battery-gate acceleration departure cloud-sizing cloud-moto lambda-requirements \
+	evaluate results score score-fresh hmm-spike sweep sweep-storks stillness bouts fledging sparse-gate battery-gate acceleration departure cloud-sizing cloud-moto lambda-requirements \
 	lambda-image cloud-local lambda-zip lock tf-check tf-fmt tf-plan \
 	tf-apply tf-output tf-destroy cloud-aws cloud-clock cloud-leftovers prices fetch-storks fetch-acopian heldout-check cloud-usage cloud-cost all
 
@@ -63,7 +63,10 @@ score: replay ## Score the held-out set and log it -> results/LOOKS.md (WHY="...
 # logs the look; refuses once the set's results file exists. REHEARSE=<dir>
 # runs the same path on the matching tuning set and logs nothing.
 score-fresh: ## Score a fresh held-out set once, log the look -> results/fresh/ (SET=, WHY=)
-	PYTHONPATH=src python scripts/score_fresh.py --set "$(SET)" --why "$(WHY)" $(if $(REHEARSE),--rehearse "$(REHEARSE)")
+	PYTHONPATH=src python scripts/score_fresh.py --set "$(SET)" --why "$(WHY)" $(if $(REHEARSE),--rehearse "$(REHEARSE)") $(if $(RENDER),--render)
+
+hmm-spike: ## Step 4.3 HMM fate model, stork tuning folds only -> results/hmm/
+	PYTHONPATH=src python scripts/hmm_spike.py
 
 sweep: ## Threshold sweep on the vulture tuning set -> results/sweep/
 	PYTHONPATH=src python scripts/sweep.py

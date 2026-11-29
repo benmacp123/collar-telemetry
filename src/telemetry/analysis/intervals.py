@@ -40,7 +40,8 @@ def wilson(successes: int, trials: int, z: float = Z_95) -> list[float] | None:
     scale = 1 + z * z / trials
     centre = (p + z * z / (2 * trials)) / scale
     half = z * math.sqrt(p * (1 - p) / trials + z * z / (4 * trials**2)) / scale
-    return [round(centre - half, 6), round(centre + half, 6)]
+    # Clamped so float error at 0 or all successes never prints as -0.0%.
+    return [max(0.0, round(centre - half, 6)), min(1.0, round(centre + half, 6))]
 
 
 def cluster_bootstrap(

@@ -125,9 +125,34 @@ gap alerts. Method, latency and the deploy steps are in
 **Status:** detection core (mortality, data gap, unusual movement,
 geofence), local replay and evaluation complete. Cloud handlers checked
 end to end against an AWS emulator (moto) and then on AWS, deployed with
-Terraform and destroyed after the run. The two alert tiers are in place;
-next: the black-vulture watch window, and the stork and second vulture
-studies to validate the tiers.
+Terraform and destroyed after the run. The two alert tiers were scored
+once on fresh held-out sets (white storks, Acopian vultures): the escalated
+tier meets its precision and load targets on storks and narrowly misses its
+detection-rate target; a hidden-Markov fate model did not beat it. Next: the
+final write-up.
+
+### Held-out scoring
+
+Three stork populations (154 birds, 43 carcass deaths) and the Acopian
+vultures (85 birds) were held out unseen and scored once each against
+targets fixed in advance (`make score-fresh`,
+[`results/fresh/`](results/fresh/)). On storks the escalated "possible
+death" alert was right 47 times in 125 (37.6%, Wilson 95% lower bound 29.6%
+against a 15% target) at 0.048 alerts per animal-month (target 0.145), but
+flagged 20 of 43 carcasses by the 106 h mark (46.5%, interval 32.5-61.1%,
+target 50%). The watch tier caught 42 of 43 by the mark, met its load in two
+of three populations, and missed its 12 h clear time everywhere (22-27 h).
+The fix-rate cue failed (3.7% precision) and is dropped. The Acopian tracks
+end at each death, so the set holds no carcass and the escalated tier stays
+unvalidated on vultures; their watch tier met load (0.245) and clear time
+(7.0 h).
+
+![Held-out stork measures against their targets](results/figures/storks-fresh-targets.png)
+
+A three-state hidden-Markov fate model (step 4.3, `make hmm-spike`,
+[`results/hmm/HMM.md`](results/hmm/HMM.md)) could not reach the escalated
+tier's alert load on tuning storks at any cut: long rests build up evidence
+the way a carcass does.
 
 ## How it works
 

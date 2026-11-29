@@ -393,6 +393,48 @@ useful = false
 #   season_site:   `site_bouts` or more long bouts within `site_radius_m`,
 #                  all in one calendar year.
 #   one_off:       none of the above.
+# Step 4.3: hidden-Markov fate model spike, written 2026-11-29 before any HMM
+# code ran. Run anyway though no second signal held up on the held-out storks
+# (acceleration ratio 1.6 against 3.1 on tuning), as a documented spike.
+#
+# Model: three hidden states, alive-active, alive-rest and dead (absorbing),
+# filtered forward hour by hour on each stork's track, so P(dead) at an hour
+# uses only data up to it. Observations per hour: whether a fix was taken
+# (by state and UTC hour of day, so the nightly tag-off hours are learnt),
+# the distance from the previous fix to the hour's first fix (binned at
+# `displacement_bins_m`; uninformative with no fix), and the hourly acc
+# `spread_median` (binned at `acceleration_bins`; uninformative when missing).
+# Fitted supervised from labels (owner's choice): dead hours run from a carcass
+# death's still start to its last fix; alive hours are a bird's hours while
+# alive, rest when the hour's displacement is under `rest_m`, else active;
+# hours with no fix share one alive fix-presence table. Transitions between
+# rest and active are counted on consecutive fix hours; the death hazard is
+# carcass deaths over alive hours. Counts carry `pseudocount` each. Birds
+# labelled other than dead or alive, and deaths graded `acc-inferred`, are
+# left out of fitting and of scoring for both rules.
+#
+# Escalation: an episode opens when P(dead) reaches the cut and closes when
+# it falls below it; raised at the latest gsm arrival of the fixes it rests
+# on. Scored with the same functions as `potential_death`.
+#
+# Decision rule (owner's choice, cross-population at matched load): fit on
+# one tuning population, choose there the lowest cut in `cuts` whose episode
+# load is at most `potential_death`'s load on that population (gsm replay),
+# then score both rules on the other population. "Clearly better" means, in
+# both folds, a rate at the stork mark at least `min_rate_gain` above
+# `potential_death`'s and a precision Wilson lower bound above 15%. Only then
+# is it run once on the held-out storks (fitted on both tuning populations,
+# cut chosen the same way), logged as a second look at that set.
+[spike.hmm]
+displacement_bins_m = [10.0, 30.0, 100.0, 300.0, 1000.0, 10000.0]
+acceleration_bins = [2.0, 5.0, 10.0, 20.0]
+rest_m = 100.0
+pseudocount = 1.0
+cuts = [0.5, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.999]
+min_rate_gain = 0.10
+excluded_grades = ["acc-inferred"]
+second_look_allowed = true
+
 [descriptive.still_bouts]
 departure_radius_m = 500.0
 sparse_fixes_per_day = 6.0

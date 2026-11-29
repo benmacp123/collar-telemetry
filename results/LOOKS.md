@@ -107,3 +107,35 @@ Added the tag-event label and three-way scoring (five birds: three tuning, two h
 | GSM | 6 + 2 / 183 | 4.2% [2.1-8.0%; by bird 1.5-10.2%] | 2.6% | 0.372 | 4 of 5 | 6 / 19 | 24.0% |
 | Satellite, daily | 6 + 2 / 185 | 4.1% [2.1-8.0%; by bird 1.5-10.0%] | 2.6% | 0.376 | 4 of 5 | 6 / 9 | 40.0% |
 | Satellite, 2-day | 6 + 2 / 185 | 4.1% [2.1-8.0%; by bird 1.5-10.0%] | 2.6% | 0.376 | 4 of 5 | 6 / 8 | 42.9% |
+
+## 2026-11-29, 3d9b1d4: Held-out storks (fresh)
+
+Step 4.2: one scoring run of the held-out stork populations
+
+| Tier | Metric | Judged on | Target | Measured | 95% interval | Verdict | Note |
+|---|---|---|---|---|---|---|---|
+| Stationary: check (watch) | load | storks-rheinland-pfalz | at most 0.435 | 0.434 | 0.318-0.524 | met |  |
+| Stationary: check (watch) | load | storks-vorarlberg | at most 0.435 | 0.416 | 0.175-0.567 | met |  |
+| Stationary: check (watch) | load | storks-oberschwaben | at most 0.435 | 0.543 | 0.370-0.677 | missed |  |
+| Stationary: check (watch) | clear_hours | storks-rheinland-pfalz | at most 12 h | 23.9 h | – | missed | 873 false alerts, 0 never resolved |
+| Stationary: check (watch) | clear_hours | storks-vorarlberg | at most 12 h | 22.0 h | – | missed | 264 false alerts, 0 never resolved |
+| Stationary: check (watch) | clear_hours | storks-oberschwaben | at most 12 h | 27.0 h | – | missed | 315 false alerts, 2 never resolved |
+| Stationary: check (watch) | rate_at_mark | pooled | at least 80% | 97.7% | 87.9%-99.6% | met | 42 of 43 carcass deaths |
+| Escalated: possible death | wilson_lower | pooled | above 15% | 29.6% | 29.6%-46.3% | met | 47 true of 125 judged (37.6%) |
+| Escalated: possible death | rate_at_mark | pooled | at least 50% | 46.5% | 32.5%-61.1% | missed | 20 of 43 carcass deaths |
+| Escalated: possible death | load | pooled | at most 0.145 | 0.048 | 0.037-0.063 | met |  |
+| Fix-rate cue | cue_precision | pooled | at least 10% | 3.7% | 2.6%-5.2% | missed | keeps 29 of 41 true alerts, passes 762 of 1206 false |
+
+## 2026-11-29, 3d9b1d4: Vultures, Acopian Center (fresh)
+
+Step 4.2: decision 10 scope, watch tier and flat-activity on living birds
+
+| Tier | Metric | Judged on | Target | Measured | 95% interval | Verdict | Note |
+|---|---|---|---|---|---|---|---|
+| Stationary: check (watch) | load | acopian-vultures | at most 0.435 | 0.245 | 0.197-0.300 | met |  |
+| Stationary: check (watch) | clear_hours | acopian-vultures | at most 12 h | 7.0 h | – | met | 789 false alerts, 1 never resolved |
+| Stationary: check (watch) | rate_at_mark | acopian-vultures | at least 80% | – | – | not measured | 0 carcass deaths in the set |
+| Escalated: possible death | wilson_lower | acopian-vultures | above 15% | – | – | unvalidated on vultures: not scored (decision 10) | escalated tier and cues need carcass deaths |
+| Escalated: possible death | rate_at_mark | acopian-vultures | at least 50% | – | – | unvalidated on vultures: not scored (decision 10) | escalated tier and cues need carcass deaths |
+| Escalated: possible death | load | acopian-vultures | at most 0.145 | – | – | unvalidated on vultures: not scored (decision 10) | escalated tier and cues need carcass deaths |
+| Fix-rate cue | cue_precision | acopian-vultures | at least 10% | – | – | unvalidated on vultures: not scored (decision 10) | escalated tier and cues need carcass deaths |

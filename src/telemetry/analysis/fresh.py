@@ -16,6 +16,7 @@ and the vulture flat-activity cue as the tag manual states it.
 from collections import Counter
 from collections.abc import Iterable
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from telemetry.analysis import acceleration, fixrate
 from telemetry.analysis.activity import flat_activity
@@ -30,6 +31,10 @@ from telemetry.analysis.experiment import (
     Target,
 )
 from telemetry.analysis.intervals import rate_bootstrap, wilson
+from telemetry.analysis.report import GRID, INK, SERIES, STYLE
+from telemetry.analysis.report import (
+    _save as save_figure,
+)  # pylint: disable=protected-access
 from telemetry.analysis.stork_sweep import population_row
 from telemetry.core.alerts import MORTALITY, POTENTIAL_DEATH, Incident
 
@@ -676,3 +681,119 @@ def vulture_markdown(report: dict) -> str:
     )
     lines += ["", f"Watch alerts by kind: {kinds}."]
     return "\n".join(lines) + "\n"
+
+
+# Verdict rows drawn on the share panel, then the load panel, in this order.
+SHARE_ROWS = (
+    (MORTALITY, RATE_AT_MARK, "Watch: carcasses by the mark"),
+    (POTENTIAL_DEATH, WILSON_LOWER, "Escalated: precision"),
+    (POTENTIAL_DEATH, RATE_AT_MARK, "Escalated: carcasses by the mark"),
+    ("fix_rate", CUE_PRECISION, "Fix-rate cue: precision"),
+)
+
+
+def _figure_rows(report: dict) -> tuple[list[dict], list[dict]]:
+    """The verdict rows the figure draws, split by unit.
+
+    Args:
+        report: The stork report.
+
+    Returns:
+        Share rows (point, interval, limit, met, label) and load rows.
+    """
+    shares, loads = [], []
+    by_key = {(r["alert"], r["metric"]): r for r in report["verdicts"]}
+    for alert, metric, label in SHARE_ROWS:
+        row = by_key[(alert, metric)]
+        point = row["value"]
+        low, high = row["interval"]
+        if metric == WILSON_LOWER:
+            # Draw the measured precision; the target bounds its lower end.
+            point = report["pooled"]["evaluation"]["precision"][alert][
+                "death_precision"
+            ]
+        shares.append(
+            {
+                "label": label,
+                "point": point,
+                "interval": (low, high),
+                "limit": float(row["target"].split()[-1].rstrip("%")) / 100,
+                "met": row["verdict"] == "met",
+            }
+        )
+    for row in report["verdicts"]:
+        if row["metric"] != LOAD:
+            continue
+        tier = "Watch" if row["alert"] == MORTALITY else "Escalated"
+        where = "-".join(
+            part.title() for part in row["unit"].removeprefix("storks-").split("-")
+        )
+        loads.append(
+            {
+                "label": f"{tier} load, {where}",
+                "point": row["value"],
+                "interval": tuple(row["interval"]),
+                "limit": float(row["target"].split()[-1]),
+                "met": row["verdict"] == "met",
+            }
+        )
+    return shares, loads
+
+
+def write_figure(report: dict, path: Path) -> None:
+    """Draw the held-out stork verdicts against their targets.
+
+    Args:
+        report: The stork report.
+        path: Output PNG; its folder is created if needed.
+    """
+    import matplotlib  # pylint: disable=import-outside-toplevel
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot  # pylint: disable=import-outside-toplevel
+
+    pyplot.rcParams.update(STYLE)
+    shares, loads = _figure_rows(report)
+    figure, (left, right) = pyplot.subplots(
+        1, 2, figsize=(11, 3.6), gridspec_kw={"width_ratios": [1, 1]}
+    )
+    panels = (
+        (left, shares, "Share (95% interval)", True),
+        (right, loads, "Alerts per animal-month (95% by-bird interval)", False),
+    )
+    for axis, rows, xlabel, percent in panels:
+        for y, row in enumerate(reversed(rows)):
+            colour = SERIES[0] if row["met"] else SERIES[1]
+            low, high = row["interval"]
+            axis.plot([low, high], [y, y], color=colour, linewidth=2)
+            axis.plot(
+                row["point"],
+                y,
+                marker="o" if row["met"] else "X",
+                color=colour,
+                markersize=8,
+                linestyle="none",
+            )
+            axis.plot(
+                row["limit"],
+                y,
+                marker="|",
+                color=INK,
+                markersize=16,
+                markeredgewidth=2,
+                linestyle="none",
+            )
+        axis.set_yticks(range(len(rows)))
+        axis.set_yticklabels([r["label"] for r in reversed(rows)])
+        axis.set_xlabel(xlabel)
+        axis.set_xlim(left=0)
+        if percent:
+            axis.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+        axis.grid(axis="x", color=GRID)
+    left.set_title(
+        "Held-out storks: blue met, orange missed; bar is the target", loc="left"
+    )
+    figure.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    save_figure(figure, path)
+    pyplot.close(figure)

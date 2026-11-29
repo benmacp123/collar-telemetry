@@ -1,0 +1,1006 @@
+{
+  "set": "acopian",
+  "title": "Vultures, Acopian Center",
+  "kind": "fresh",
+  "mark_hours": 92.5,
+  "evaluation": {
+    "deployments": 85,
+    "labels": {
+      "alive": 57,
+      "ambiguous": 18,
+      "dead": 8,
+      "dead-after-track": 2
+    },
+    "animal_months": 3277.8,
+    "load": {
+      "gap": {
+        "incidents": 1924,
+        "late_fix": 455,
+        "per_animal_month": 0.587,
+        "late_fix_per_animal_month": 0.139
+      },
+      "mortality": {
+        "incidents": 803,
+        "late_fix": 0,
+        "per_animal_month": 0.245,
+        "late_fix_per_animal_month": 0.0
+      },
+      "movement": {
+        "incidents": 508,
+        "late_fix": 0,
+        "per_animal_month": 0.155,
+        "late_fix_per_animal_month": 0.0
+      },
+      "potential_death": {
+        "incidents": 66,
+        "late_fix": 6,
+        "per_animal_month": 0.02,
+        "late_fix_per_animal_month": 0.002
+      }
+    },
+    "false_mortality": {
+      "incidents": 789,
+      "per_animal_month": 0.241
+    },
+    "mortality": {
+      "deaths": 0,
+      "detected": 0,
+      "early": 0,
+      "mark_hours": 92.5,
+      "rate_at_mark": null,
+      "rate_at_mark_200m": null
+    },
+    "precision": {
+      "mortality": {
+        "true": 0,
+        "false": 789,
+        "ambiguous": 14,
+        "tag-event": 0,
+        "judged": 789,
+        "correct": 0,
+        "precision": 0.0,
+        "death_precision": 0.0,
+        "wilson": [
+          0.0,
+          0.004845
+        ],
+        "bootstrap": [
+          0.0,
+          0.0
+        ],
+        "cases": 0,
+        "ceiling": 0.0
+      },
+      "potential_death": {
+        "true": 0,
+        "false": 52,
+        "ambiguous": 14,
+        "tag-event": 0,
+        "judged": 52,
+        "correct": 0,
+        "precision": 0.0,
+        "death_precision": 0.0,
+        "wilson": [
+          0.0,
+          0.068795
+        ],
+        "bootstrap": [
+          0.0,
+          0.0
+        ],
+        "cases": 0,
+        "ceiling": 0.0
+      },
+      "gap": {
+        "true": 8,
+        "false": 1853,
+        "ambiguous": 63,
+        "tag-event": 0,
+        "judged": 1861,
+        "correct": 8,
+        "precision": 0.004,
+        "death_precision": 0.004,
+        "wilson": [
+          0.00218,
+          0.00846
+        ],
+        "bootstrap": [
+          0.001577,
+          0.009415
+        ],
+        "cases": 8,
+        "ceiling": 0.004299
+      }
+    },
+    "random_precision": 0.0,
+    "random_precision_tags": 0.0,
+    "false_mortality_by": {
+      "by_deployment": [
+        {
+          "name": "053800-Argentina",
+          "animal_months": 81.0,
+          "true": 0,
+          "false": 75,
+          "false_per_animal_month": 0.926
+        },
+        {
+          "name": "136412-Two-thirds",
+          "animal_months": 85.3,
+          "true": 0,
+          "false": 43,
+          "false_per_animal_month": 0.504
+        },
+        {
+          "name": "52069-Disney",
+          "animal_months": 84.9,
+          "true": 0,
+          "false": 37,
+          "false_per_animal_month": 0.436
+        },
+        {
+          "name": "65545-Leo",
+          "animal_months": 81.6,
+          "true": 0,
+          "false": 37,
+          "false_per_animal_month": 0.453
+        },
+        {
+          "name": "52067-Irma",
+          "animal_months": 132.6,
+          "true": 0,
+          "false": 34,
+          "false_per_animal_month": 0.256
+        },
+        {
+          "name": "084796-Young Luro",
+          "animal_months": 122.1,
+          "true": 0,
+          "false": 28,
+          "false_per_animal_month": 0.229
+        },
+        {
+          "name": "135431-Leo",
+          "animal_months": 84.1,
+          "true": 0,
+          "false": 28,
+          "false_per_animal_month": 0.333
+        },
+        {
+          "name": "548-Gifford",
+          "animal_months": 76.6,
+          "true": 0,
+          "false": 28,
+          "false_per_animal_month": 0.365
+        },
+        {
+          "name": "053798-Whitey",
+          "animal_months": 130.5,
+          "true": 0,
+          "false": 27,
+          "false_per_animal_month": 0.207
+        },
+        {
+          "name": "85754-Steamhouse 2",
+          "animal_months": 54.4,
+          "true": 0,
+          "false": 24,
+          "false_per_animal_month": 0.441
+        },
+        {
+          "name": "85753-Steamhouse 1",
+          "animal_months": 33.9,
+          "true": 0,
+          "false": 23,
+          "false_per_animal_month": 0.679
+        },
+        {
+          "name": "85755-Mark",
+          "animal_months": 55.2,
+          "true": 0,
+          "false": 22,
+          "false_per_animal_month": 0.399
+        },
+        {
+          "name": "84794-Camila",
+          "animal_months": 58.3,
+          "true": 0,
+          "false": 20,
+          "false_per_animal_month": 0.343
+        },
+        {
+          "name": "57954-Prado",
+          "animal_months": 45.1,
+          "true": 0,
+          "false": 19,
+          "false_per_animal_month": 0.421
+        },
+        {
+          "name": "127778-David",
+          "animal_months": 80.2,
+          "true": 0,
+          "false": 18,
+          "false_per_animal_month": 0.225
+        },
+        {
+          "name": "127777-Julie",
+          "animal_months": 103.2,
+          "true": 0,
+          "false": 17,
+          "false_per_animal_month": 0.165
+        },
+        {
+          "name": "830-Versace",
+          "animal_months": 53.2,
+          "true": 0,
+          "false": 17,
+          "false_per_animal_month": 0.32
+        },
+        {
+          "name": "84797-Domingo",
+          "animal_months": 15.8,
+          "true": 0,
+          "false": 15,
+          "false_per_animal_month": 0.951
+        },
+        {
+          "name": "144305-Early_Bird",
+          "animal_months": 67.2,
+          "true": 0,
+          "false": 14,
+          "false_per_animal_month": 0.208
+        },
+        {
+          "name": "135430-Car Talk",
+          "animal_months": 88.2,
+          "true": 0,
+          "false": 13,
+          "false_per_animal_month": 0.147
+        },
+        {
+          "name": "135434-Bariloche2",
+          "animal_months": 85.5,
+          "true": 0,
+          "false": 12,
+          "false_per_animal_month": 0.14
+        },
+        {
+          "name": "163486-Castagnino",
+          "animal_months": 49.1,
+          "true": 0,
+          "false": 12,
+          "false_per_animal_month": 0.244
+        },
+        {
+          "name": "157422-Hillary",
+          "animal_months": 21.0,
+          "true": 0,
+          "false": 11,
+          "false_per_animal_month": 0.524
+        },
+        {
+          "name": "136416-Fenix",
+          "animal_months": 31.8,
+          "true": 0,
+          "false": 10,
+          "false_per_animal_month": 0.315
+        },
+        {
+          "name": "127774-Edward Abbey",
+          "animal_months": 65.6,
+          "true": 0,
+          "false": 9,
+          "false_per_animal_month": 0.137
+        },
+        {
+          "name": "136414-Andres",
+          "animal_months": 91.5,
+          "true": 0,
+          "false": 9,
+          "false_per_animal_month": 0.098
+        },
+        {
+          "name": "84795-Lucia",
+          "animal_months": 34.6,
+          "true": 0,
+          "false": 9,
+          "false_per_animal_month": 0.26
+        },
+        {
+          "name": "163487-Tintin",
+          "animal_months": 59.2,
+          "true": 0,
+          "false": 8,
+          "false_per_animal_month": 0.135
+        },
+        {
+          "name": "85756-Mary",
+          "animal_months": 36.1,
+          "true": 0,
+          "false": 8,
+          "false_per_animal_month": 0.222
+        },
+        {
+          "name": "549-Earl",
+          "animal_months": 12.8,
+          "true": 0,
+          "false": 7,
+          "false_per_animal_month": 0.545
+        },
+        {
+          "name": "57956-Rosalie",
+          "animal_months": 48.3,
+          "true": 0,
+          "false": 7,
+          "false_per_animal_month": 0.145
+        },
+        {
+          "name": "65544-Mac",
+          "animal_months": 17.6,
+          "true": 0,
+          "false": 7,
+          "false_per_animal_month": 0.398
+        },
+        {
+          "name": "1108-Tekoa",
+          "animal_months": 5.7,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 1.062
+        },
+        {
+          "name": "135427-Boneyard1",
+          "animal_months": 22.7,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 0.264
+        },
+        {
+          "name": "135429-Tire Pile",
+          "animal_months": 84.4,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 0.071
+        },
+        {
+          "name": "136415-Simona",
+          "animal_months": 13.3,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 0.45
+        },
+        {
+          "name": "163488-Captain Haddock",
+          "animal_months": 38.0,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 0.158
+        },
+        {
+          "name": "171646-Picket Post",
+          "animal_months": 26.3,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 0.229
+        },
+        {
+          "name": "57953-Duck Lake",
+          "animal_months": 4.2,
+          "true": 0,
+          "false": 6,
+          "false_per_animal_month": 1.415
+        },
+        {
+          "name": "120507-Black Knight",
+          "animal_months": 77.3,
+          "true": 0,
+          "false": 5,
+          "false_per_animal_month": 0.065
+        },
+        {
+          "name": "127776-Jennie",
+          "animal_months": 30.7,
+          "true": 0,
+          "false": 5,
+          "false_per_animal_month": 0.163
+        },
+        {
+          "name": "136411-Buckeye",
+          "animal_months": 32.6,
+          "true": 0,
+          "false": 5,
+          "false_per_animal_month": 0.153
+        },
+        {
+          "name": "84611-Hugh",
+          "animal_months": 27.2,
+          "true": 0,
+          "false": 5,
+          "false_per_animal_month": 0.184
+        },
+        {
+          "name": "127590-Tesla",
+          "animal_months": 10.7,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.373
+        },
+        {
+          "name": "127779-Ricky",
+          "animal_months": 6.6,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.603
+        },
+        {
+          "name": "135428-Ava",
+          "animal_months": 86.8,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.046
+        },
+        {
+          "name": "144304-Calm_Lady",
+          "animal_months": 67.3,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.059
+        },
+        {
+          "name": "157421-Donald",
+          "animal_months": 25.4,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.158
+        },
+        {
+          "name": "163489-Malcom",
+          "animal_months": 39.4,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.102
+        },
+        {
+          "name": "42500-Butterball",
+          "animal_months": 5.4,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.736
+        },
+        {
+          "name": "42500-Schaumboch",
+          "animal_months": 19.7,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.203
+        },
+        {
+          "name": "57953-Blizzard",
+          "animal_months": 3.5,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 1.143
+        },
+        {
+          "name": "57955-Sarkis",
+          "animal_months": 25.8,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 0.155
+        },
+        {
+          "name": "84797-Sabado",
+          "animal_months": 1.3,
+          "true": 0,
+          "false": 4,
+          "false_per_animal_month": 3.186
+        },
+        {
+          "name": "127772-Desert_Rat",
+          "animal_months": 41.8,
+          "true": 0,
+          "false": 3,
+          "false_per_animal_month": 0.072
+        },
+        {
+          "name": "136415-Cinco",
+          "animal_months": 4.9,
+          "true": 0,
+          "false": 3,
+          "false_per_animal_month": 0.607
+        },
+        {
+          "name": "163485-Artful_Dodger",
+          "animal_months": 23.4,
+          "true": 0,
+          "false": 3,
+          "false_per_animal_month": 0.128
+        },
+        {
+          "name": "174648-Coy",
+          "animal_months": 42.9,
+          "true": 0,
+          "false": 3,
+          "false_per_animal_month": 0.07
+        },
+        {
+          "name": "57957-Morongo",
+          "animal_months": 38.3,
+          "true": 0,
+          "false": 3,
+          "false_per_animal_month": 0.078
+        },
+        {
+          "name": "127781-Ozzie",
+          "animal_months": 11.3,
+          "true": 0,
+          "false": 2,
+          "false_per_animal_month": 0.178
+        },
+        {
+          "name": "136416-Bariloche1",
+          "animal_months": 1.1,
+          "true": 0,
+          "false": 2,
+          "false_per_animal_month": 1.847
+        },
+        {
+          "name": "157419-MooMoo",
+          "animal_months": 21.6,
+          "true": 0,
+          "false": 2,
+          "false_per_animal_month": 0.092
+        },
+        {
+          "name": "53797-La Pampa",
+          "animal_months": 20.0,
+          "true": 0,
+          "false": 2,
+          "false_per_animal_month": 0.1
+        },
+        {
+          "name": "65543-Ranger",
+          "animal_months": 3.9,
+          "true": 0,
+          "false": 2,
+          "false_per_animal_month": 0.514
+        },
+        {
+          "name": "84603-Ethan",
+          "animal_months": 25.9,
+          "true": 0,
+          "false": 2,
+          "false_per_animal_month": 0.077
+        },
+        {
+          "name": "127590-Mandeb",
+          "animal_months": 3.5,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.285
+        },
+        {
+          "name": "127780-Harriet",
+          "animal_months": 22.0,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.045
+        },
+        {
+          "name": "135436-Halfway",
+          "animal_months": 7.9,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.126
+        },
+        {
+          "name": "139250-Tommy",
+          "animal_months": 6.4,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.157
+        },
+        {
+          "name": "157420-Gash",
+          "animal_months": 67.3,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.015
+        },
+        {
+          "name": "171645-Superior",
+          "animal_months": 39.4,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.025
+        },
+        {
+          "name": "175728-Queen Creek",
+          "animal_months": 2.4,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.41
+        },
+        {
+          "name": "830-Jess",
+          "animal_months": 4.7,
+          "true": 0,
+          "false": 1,
+          "false_per_animal_month": 0.211
+        }
+      ],
+      "by_taxon": [
+        {
+          "name": "Cathartes aura",
+          "animal_months": 2899.7,
+          "true": 0,
+          "false": 674,
+          "false_per_animal_month": 0.232
+        },
+        {
+          "name": "Coragyps atratus",
+          "animal_months": 378.0,
+          "true": 0,
+          "false": 115,
+          "false_per_animal_month": 0.304
+        }
+      ]
+    },
+    "mortality_clear": {
+      "false": 789,
+      "never_resolved": 1,
+      "median_hours": 7.0
+    },
+    "potential_death": {
+      "deaths": 0,
+      "detected": 0,
+      "rate_at_mark": null
+    },
+    "first_alert": {
+      "deaths": 0,
+      "detected": 0,
+      "rate_at_mark": null,
+      "median_delay_hours": null
+    },
+    "gap_on_deaths": {
+      "deaths": 8,
+      "detected": 8,
+      "median_delay_hours": 60.0
+    },
+    "both_detectors": 0,
+    "deaths": [
+      {
+        "deployment_id": "127590-Tesla",
+        "carcass": false,
+        "still_hours": 0.0,
+        "still_hours_200m": 0.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.58,
+        "first_alert_delay_hours": 60.58
+      },
+      {
+        "deployment_id": "127779-Ricky",
+        "carcass": false,
+        "still_hours": 21.0,
+        "still_hours_200m": 23.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 81.0
+      },
+      {
+        "deployment_id": "136415-Cinco",
+        "carcass": false,
+        "still_hours": 5.0,
+        "still_hours_200m": 5.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 65.0
+      },
+      {
+        "deployment_id": "136415-Simona",
+        "carcass": false,
+        "still_hours": 12.0,
+        "still_hours_200m": 12.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 72.0
+      },
+      {
+        "deployment_id": "136416-Bariloche1",
+        "carcass": false,
+        "still_hours": 0.0,
+        "still_hours_200m": 0.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 60.0
+      },
+      {
+        "deployment_id": "136416-Fenix",
+        "carcass": false,
+        "still_hours": 0.0,
+        "still_hours_200m": 0.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 60.0
+      },
+      {
+        "deployment_id": "57953-Blizzard",
+        "carcass": false,
+        "still_hours": 2.0,
+        "still_hours_200m": 2.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 62.0
+      },
+      {
+        "deployment_id": "84797-Sabado",
+        "carcass": false,
+        "still_hours": 0.0,
+        "still_hours_200m": 0.0,
+        "mortality_delay_hours": null,
+        "early": false,
+        "mortality_delay_hours_200m": null,
+        "potential_death_delay_hours": null,
+        "gap_delay_hours": 60.0,
+        "first_alert_delay_hours": 60.0
+      }
+    ],
+    "ambiguous": [
+      {
+        "deployment_id": "053800-Argentina",
+        "still_hours": 26.9,
+        "mortality_delay_hours": null
+      },
+      {
+        "deployment_id": "127772-Desert_Rat",
+        "still_hours": 44.0,
+        "mortality_delay_hours": 18.0
+      },
+      {
+        "deployment_id": "127776-Jennie",
+        "still_hours": 146.0,
+        "mortality_delay_hours": 0.0
+      },
+      {
+        "deployment_id": "127780-Harriet",
+        "still_hours": 119.0,
+        "mortality_delay_hours": 69.87
+      },
+      {
+        "deployment_id": "127781-Ozzie",
+        "still_hours": 37.0,
+        "mortality_delay_hours": null
+      },
+      {
+        "deployment_id": "135428-Ava",
+        "still_hours": 10058.0,
+        "mortality_delay_hours": 0.0
+      },
+      {
+        "deployment_id": "135429-Tire Pile",
+        "still_hours": 58.0,
+        "mortality_delay_hours": 77.38
+      },
+      {
+        "deployment_id": "135430-Car Talk",
+        "still_hours": 4891.0,
+        "mortality_delay_hours": 0.0
+      },
+      {
+        "deployment_id": "135431-Leo",
+        "still_hours": 48.0,
+        "mortality_delay_hours": 52.57
+      },
+      {
+        "deployment_id": "136411-Buckeye",
+        "still_hours": 8659.0,
+        "mortality_delay_hours": 63.5
+      },
+      {
+        "deployment_id": "157419-MooMoo",
+        "still_hours": 62.0,
+        "mortality_delay_hours": 0.0
+      },
+      {
+        "deployment_id": "157422-Hillary",
+        "still_hours": 415.3,
+        "mortality_delay_hours": null
+      },
+      {
+        "deployment_id": "163484-Airy",
+        "still_hours": 26.0,
+        "mortality_delay_hours": null
+      },
+      {
+        "deployment_id": "171646-Picket Post",
+        "still_hours": 74.0,
+        "mortality_delay_hours": 0.0
+      },
+      {
+        "deployment_id": "53797-La Pampa",
+        "still_hours": 80.8,
+        "mortality_delay_hours": 68.4
+      },
+      {
+        "deployment_id": "57957-Morongo",
+        "still_hours": 606.0,
+        "mortality_delay_hours": 107.3
+      },
+      {
+        "deployment_id": "85753-Steamhouse 1",
+        "still_hours": 1089.0,
+        "mortality_delay_hours": 230.08
+      },
+      {
+        "deployment_id": "85755-Mark",
+        "still_hours": 132.0,
+        "mortality_delay_hours": 0.0
+      }
+    ],
+    "tag_events": []
+  },
+  "watch_load": {
+    "incidents": 803,
+    "animal_months": 3277.8,
+    "per_animal_month": 0.245,
+    "by_bird": [
+      0.196568,
+      0.300393
+    ]
+  },
+  "flat_activity": {
+    "alert_kinds": {
+      "ambiguous": 14,
+      "false": 789
+    },
+    "false_alerts": {
+      "all": {
+        "alerts": 789,
+        "fired": 0,
+        "not_fired": 105,
+        "undefined": 684,
+        "fired_within_one_hour": 0,
+        "firing_rate": 0.0,
+        "wilson": [
+          0.0,
+          0.035295
+        ]
+      },
+      "gt:activity-count": {
+        "alerts": 56,
+        "fired": 0,
+        "not_fired": 46,
+        "undefined": 10,
+        "fired_within_one_hour": 0,
+        "firing_rate": 0.0,
+        "wilson": [
+          0.0,
+          0.077076
+        ]
+      },
+      "mw:activity-count": {
+        "alerts": 59,
+        "fired": 0,
+        "not_fired": 59,
+        "undefined": 0,
+        "fired_within_one_hour": 0,
+        "firing_rate": 0.0,
+        "wilson": [
+          0.0,
+          0.061131
+        ]
+      },
+      "none": {
+        "alerts": 674,
+        "fired": 0,
+        "not_fired": 0,
+        "undefined": 674,
+        "fired_within_one_hour": 0,
+        "firing_rate": null,
+        "wilson": null
+      }
+    }
+  },
+  "verdicts": [
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "load",
+      "target": "at most 0.435",
+      "unit": "acopian-vultures",
+      "value": 0.245,
+      "interval": [
+        0.196568,
+        0.300393
+      ],
+      "note": null,
+      "verdict": "met"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "clear_hours",
+      "target": "at most 12 h",
+      "unit": "acopian-vultures",
+      "value": 7.0,
+      "interval": null,
+      "note": "789 false alerts, 1 never resolved",
+      "verdict": "met"
+    },
+    {
+      "tier": "Stationary: check (watch)",
+      "alert": "mortality",
+      "metric": "rate_at_mark",
+      "target": "at least 80%",
+      "unit": "acopian-vultures",
+      "value": null,
+      "interval": null,
+      "note": "0 carcass deaths in the set",
+      "verdict": "not measured"
+    },
+    {
+      "tier": "Escalated: possible death",
+      "alert": "potential_death",
+      "metric": "wilson_lower",
+      "target": "above 15%",
+      "unit": "acopian-vultures",
+      "value": null,
+      "interval": null,
+      "note": "escalated tier and cues need carcass deaths",
+      "verdict": "unvalidated on vultures: not scored (decision 10)"
+    },
+    {
+      "tier": "Escalated: possible death",
+      "alert": "potential_death",
+      "metric": "rate_at_mark",
+      "target": "at least 50%",
+      "unit": "acopian-vultures",
+      "value": null,
+      "interval": null,
+      "note": "escalated tier and cues need carcass deaths",
+      "verdict": "unvalidated on vultures: not scored (decision 10)"
+    },
+    {
+      "tier": "Escalated: possible death",
+      "alert": "potential_death",
+      "metric": "load",
+      "target": "at most 0.145",
+      "unit": "acopian-vultures",
+      "value": null,
+      "interval": null,
+      "note": "escalated tier and cues need carcass deaths",
+      "verdict": "unvalidated on vultures: not scored (decision 10)"
+    },
+    {
+      "tier": "Fix-rate cue",
+      "alert": "fix_rate",
+      "metric": "cue_precision",
+      "target": "at least 10%",
+      "unit": "acopian-vultures",
+      "value": null,
+      "interval": null,
+      "note": "escalated tier and cues need carcass deaths",
+      "verdict": "unvalidated on vultures: not scored (decision 10)"
+    }
+  ]
+}
