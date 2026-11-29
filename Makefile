@@ -4,7 +4,7 @@
 # `make help` lists them.
 
 .PHONY: help install setup test lint format format-check profile replay \
-	evaluate results score sweep sweep-storks stillness bouts fledging sparse-gate battery-gate acceleration departure cloud-sizing cloud-moto lambda-requirements \
+	evaluate results score score-fresh sweep sweep-storks stillness bouts fledging sparse-gate battery-gate acceleration departure cloud-sizing cloud-moto lambda-requirements \
 	lambda-image cloud-local lambda-zip lock tf-check tf-fmt tf-plan \
 	tf-apply tf-output tf-destroy cloud-aws cloud-clock cloud-leftovers prices fetch-storks fetch-acopian heldout-check cloud-usage cloud-cost all
 
@@ -58,6 +58,12 @@ results: replay evaluate ## replay, then evaluate (about 5 min)
 # the logged commit is the one that made the incidents scored.
 score: replay ## Score the held-out set and log it -> results/LOOKS.md (WHY="...")
 	PYTHONPATH=src python scripts/evaluate.py --score --why "$(WHY)"
+
+# Step 4.2: scores one fresh held-out set once (SET=storks or SET=acopian) and
+# logs the look; refuses once the set's results file exists. REHEARSE=<dir>
+# runs the same path on the matching tuning set and logs nothing.
+score-fresh: ## Score a fresh held-out set once, log the look -> results/fresh/ (SET=, WHY=)
+	PYTHONPATH=src python scripts/score_fresh.py --set "$(SET)" --why "$(WHY)" $(if $(REHEARSE),--rehearse "$(REHEARSE)")
 
 sweep: ## Threshold sweep on the vulture tuning set -> results/sweep/
 	PYTHONPATH=src python scripts/sweep.py

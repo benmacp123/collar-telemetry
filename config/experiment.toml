@@ -74,6 +74,19 @@ split_file = "data/splits.csv"
 tuning = "tuning"
 scoring = "fresh"
 
+# Step 4.2, decided 2026-11-29 before any held-out stork was loaded. The watch
+# tier's load and clear time are judged on each held-out population on its
+# own, as the window rule judged the tuning populations; every other target is
+# judged once on the held-out populations pooled, since two of them hold only
+# one or two recorded deaths. Per-population values of the pooled measures are
+# shown, not judged. Watch load leaves out `natal_nest` alerts, as on tuning.
+# Nothing is pooled across species.
+[studies.storks.judging]
+per_population = [
+    { alert = "mortality", metric = "load" },
+    { alert = "mortality", metric = "clear_hours" },
+]
+
 # Added once the vulture rule is frozen. The whole study is held out. Its
 # scenario is named from the tag's documentation before the study is loaded:
 # all 85 deployments read out by satellite (reference data, tag-readout-method),
@@ -268,6 +281,15 @@ min_hours = 12
 keep_share = 0.5
 excluded_grades = ["acc-inferred"]
 grid = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 30.0]
+
+# Result of the rule above, run once on 2026-11-13 (`make acceleration`,
+# results/acceleration/ACCELERATION.md), copied here on 2026-11-29 so the
+# scoring run reads one frozen value. At it the tuning ratio is 3.1, short of
+# what the escalated precision target needs, so it is scored and reported but
+# is not an escalation rule.
+[cues.stork_acceleration.frozen]
+threshold = 10.0
+useful = false
 
 # Vulture flat-activity cue (step 3.2, decision 6 (c)). Frozen on 2026-11-13
 # from the tag documentation alone, before any Acopian file was loaded and

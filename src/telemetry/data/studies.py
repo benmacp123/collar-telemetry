@@ -23,6 +23,7 @@ from telemetry.core.detectors.geofence import EXIT, Fence
 from telemetry.core.fixes import Deployment, Fix
 from telemetry.data.movebank import (
     LoadReport,
+    parse_timestamp,
     read_deployments,
     read_extract_acceleration,
     read_extract_deployments,
@@ -36,6 +37,8 @@ SPLITS_PATH = Path(__file__).resolve().parents[3] / "data" / "splits.csv"
 TUNING = "tuning"
 SCORING = "scoring"
 STORK_GROUP = "storks"
+# The two activity-counter columns a held-out vulture tag may report.
+ACTIVITY_COLUMNS = ("gt:activity-count", "mw:activity-count")
 
 
 @dataclass(frozen=True)
@@ -364,6 +367,51 @@ class HeldOutStudy(Study):
             list[Path]: Accessory CSVs in part order.
         """
         return sorted(raw.glob(f"{self.stem}-accessory-*.csv"), key=part_number)
+
+    def load_activity(
+        self, raw: Path, deployments: list[Deployment]
+    ) -> dict[str, list[tuple[datetime, float, str]]]:
+        """Read the activity-counter readings from the accessory parts.
+
+        Kept apart from ``load`` so replays never open the files. Rows that
+        Movebank marks not visible, and rows with no count, are skipped.
+
+        Args:
+            raw: The raw data directory.
+            deployments: The study's deployments, from ``load``.
+
+        Returns:
+            Per deployment ID, each reading's time, count and the column it
+            came from (``gt:activity-count`` or ``mw:activity-count``), in
+            time order.
+        """
+        by_animal: dict[tuple[str, str], list[Deployment]] = {}
+        for deployment in deployments:
+            key = (deployment.tag_id, deployment.animal_id)
+            by_animal.setdefault(key, []).append(deployment)
+        readings: dict[str, list[tuple[datetime, float, str]]] = {}
+        for path in self.accessory_paths(raw):
+            with open(path, newline="", encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    if row["visible"].strip().lower() == "false":
+                        continue
+                    key = (
+                        row["tag-local-identifier"].strip(),
+                        row["individual-local-identifier"].strip(),
+                    )
+                    for column in ACTIVITY_COLUMNS:
+                        if not row[column].strip():
+                            continue
+                        time = parse_timestamp(row["timestamp"])
+                        owner = next(
+                            (d for d in by_animal.get(key, []) if d.covers(time)),
+                            None,
+                        )
+                        if owner is not None:
+                            readings.setdefault(owner.deployment_id, []).append(
+                                (time, float(row[column]), column)
+                            )
+        return {key: sorted(values) for key, values in readings.items()}
 
 
 # The vulture held-out set (step 4.1). Not in ``STUDIES``: only the scoring

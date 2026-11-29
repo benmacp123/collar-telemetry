@@ -16,14 +16,13 @@ from pathlib import Path
 
 from telemetry.analysis.evaluation import DEAD, build_truth, read_labels
 from telemetry.analysis.experiment import experiment
-from telemetry.data.studies import ACOPIAN
+from telemetry.data.studies import ACOPIAN, ACTIVITY_COLUMNS
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 LABELS = ROOT / "data" / "labels.csv"
 OUTPUT = ROOT / "results" / "heldout" / f"{ACOPIAN.slug}.json"
 
-ACTIVITY_COLUMNS = ("gt:activity-count", "mw:activity-count")
 
 # Below this many carcass deaths the escalated tier cannot be validated on
 # the set (plan step 4.1), so the check says so up front.
