@@ -86,3 +86,25 @@ def test_a_tuning_population_loads_with_no_unmatched_rows():
     }
     assert {deployment.taxon for deployment in deployments} == {"Ciconia ciconia"}
     assert set(study.tag_models(RAW)) == {d.deployment_id for d in deployments}
+
+
+def test_acopian_is_held_out_and_not_a_routine_study():
+    """The Acopian vultures are fresh in the experiment file and absent from
+    ``STUDIES``, so nothing that iterates every study can load them."""
+    from telemetry.analysis.experiment import experiment
+    from telemetry.data.studies import ACOPIAN
+
+    assert ACOPIAN.slug not in {study.slug for study in STUDIES}
+    assert experiment().is_fresh(ACOPIAN.group, ACOPIAN.split)
+
+
+def test_acopian_parts_are_committed_in_order():
+    """Every GPS and accessory part the fetch wrote is found, numbered from 1."""
+    from telemetry.data.studies import ACOPIAN
+
+    gps = ACOPIAN.event_paths(RAW)
+    accessory = ACOPIAN.accessory_paths(RAW)
+    assert [part_number(p) for p in gps] == list(range(1, len(gps) + 1))
+    assert [part_number(p) for p in accessory] == list(range(1, len(accessory) + 1))
+    assert gps and accessory
+    assert ACOPIAN.reference_path(RAW).exists()

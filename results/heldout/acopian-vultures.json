@@ -1,0 +1,92 @@
+{
+  "study": "acopian-vultures",
+  "scenario": "satellite_daily",
+  "deployments": 85,
+  "deployments_with_fixes": 85,
+  "fixes": 1759698,
+  "dropped": {
+    "rows": 1772639,
+    "not_visible": 12808,
+    "no_location": 133,
+    "unmatched": 0
+  },
+  "fixes_by_taxon": {
+    "Cathartes aura": 1249931,
+    "Coragyps atratus": 509767
+  },
+  "labels": {
+    "alive": 57,
+    "ambiguous": 18,
+    "dead": 8,
+    "dead-after-track": 2
+  },
+  "dead": [
+    {
+      "deployment": "127590-Tesla",
+      "taxon": "Cathartes aura",
+      "tag_model": "40GPS",
+      "final_still_hours": 0.0,
+      "carcass": false
+    },
+    {
+      "deployment": "127779-Ricky",
+      "taxon": "Cathartes aura",
+      "tag_model": "PTT-100",
+      "final_still_hours": 21.0,
+      "carcass": false
+    },
+    {
+      "deployment": "136415-Cinco",
+      "taxon": "Cathartes aura",
+      "tag_model": "PTT-100",
+      "final_still_hours": 5.0,
+      "carcass": false
+    },
+    {
+      "deployment": "136415-Simona",
+      "taxon": "Cathartes aura",
+      "tag_model": "PTT-100",
+      "final_still_hours": 12.0,
+      "carcass": false
+    },
+    {
+      "deployment": "136416-Bariloche1",
+      "taxon": "Cathartes aura",
+      "tag_model": "PTT-100",
+      "final_still_hours": 0.0,
+      "carcass": false
+    },
+    {
+      "deployment": "136416-Fenix",
+      "taxon": "Cathartes aura",
+      "tag_model": "PTT-100",
+      "final_still_hours": 0.0,
+      "carcass": false
+    },
+    {
+      "deployment": "57953-Blizzard",
+      "taxon": "Cathartes aura",
+      "tag_model": "PTT100",
+      "final_still_hours": 2.0,
+      "carcass": false
+    },
+    {
+      "deployment": "84797-Sabado",
+      "taxon": "Cathartes aura",
+      "tag_model": "60GPS",
+      "final_still_hours": 0.0,
+      "carcass": false
+    }
+  ],
+  "carcass_deaths": 0,
+  "validatable": false,
+  "accessory": {
+    "rows": 685519,
+    "not_visible": 0,
+    "activity_readings": {
+      "gt:activity-count": 19830,
+      "mw:activity-count": 665685
+    },
+    "tags_with_activity": 15
+  }
+}

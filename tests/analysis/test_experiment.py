@@ -245,7 +245,7 @@ def test_each_study_names_its_real_upload_scenario():
     settings = experiment()
     assert settings.scenario("vultures") == "satellite_daily"
     assert settings.scenario("storks") == "gsm"
-    assert settings.scenario("acopian-vultures") is None
+    assert settings.scenario("acopian-vultures") == "satellite_daily"
 
 
 def section_for(study, name):

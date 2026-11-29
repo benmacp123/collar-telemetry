@@ -75,7 +75,17 @@ tuning = "tuning"
 scoring = "fresh"
 
 # Added once the vulture rule is frozen. The whole study is held out. Its
-# scenario is named from the tag's documentation before the study is loaded.
+# scenario is named from the tag's documentation before the study is loaded:
+# all 85 deployments read out by satellite (reference data, tag-readout-method),
+# as the tuning vultures' PTTs do, so it takes their daily upload.
+# Decision 10 (a), 2026-11-29, before any replay: the set holds no carcass
+# death (tracks end at the death; results/heldout/acopian-vultures.json), so
+# it is scored only for what needs none: the watch tier's false-alert load and
+# the flat-activity cue's false-firing rate on living birds. The escalated
+# tier is reported unvalidated on vultures, not scored.
+[studies.acopian-vultures]
+scenario = "satellite_daily"
+
 [studies.acopian-vultures.sets]
 all = "fresh"
 

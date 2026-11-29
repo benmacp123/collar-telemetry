@@ -89,3 +89,20 @@ def test_each_population_has_labelled_deaths(slug):
     assert any(
         comments.get(row["deployment-id"], ("", ""))[0] == slug for row in _rows()
     )
+
+
+def test_acopian_labels_quote_the_death_comment_verbatim():
+    """Each Acopian override names a real deployment and quotes that animal's
+    own death comment unedited, as step 4.1 requires."""
+    from telemetry.data.studies import ACOPIAN
+
+    with open(ACOPIAN.reference_path(RAW), newline="", encoding="utf-8") as handle:
+        comments = {
+            row["deployment-id"]: row["animal-death-comments"]
+            for row in csv.DictReader(handle)
+        }
+    own = [row for row in _rows() if row["deployment-id"] in comments]
+    assert len(own) == 5
+    for row in own:
+        assert row["evidence"] == comments[row["deployment-id"]], row["deployment-id"]
+        assert row["grade"] == ""

@@ -6,7 +6,7 @@
 .PHONY: help install setup test lint format format-check profile replay \
 	evaluate results score sweep sweep-storks stillness bouts fledging sparse-gate battery-gate acceleration departure cloud-sizing cloud-moto lambda-requirements \
 	lambda-image cloud-local lambda-zip lock tf-check tf-fmt tf-plan \
-	tf-apply tf-output tf-destroy cloud-aws cloud-clock cloud-leftovers prices fetch-storks cloud-usage cloud-cost all
+	tf-apply tf-output tf-destroy cloud-aws cloud-clock cloud-leftovers prices fetch-storks fetch-acopian heldout-check cloud-usage cloud-cost all
 
 help: ## List the targets and what each writes
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -192,6 +192,12 @@ prices: ## Fetch AWS list prices -> data/prices/aws-eu-west-2.json
 # time) and resumes from build/movebank/ if interrupted.
 fetch-storks: ## Rebuild the hourly stork extract from Movebank -> data/raw/storks/ (account)
 	PYTHONPATH=src python scripts/fetch_movebank.py $(ARGS)
+
+fetch-acopian: ## Rebuild the Acopian vulture parts from the DOI package -> data/raw/ (network)
+	python scripts/fetch_acopian.py
+
+heldout-check: ## Load the held-out Acopian vultures, no detector run -> results/heldout/
+	PYTHONPATH=src python scripts/check_heldout.py
 
 cloud-usage: ## After a deployed run: CloudWatch usage -> results/cloud/usage-aws.json (credentials)
 	PYTHONPATH=src python scripts/cloud_cost.py fetch

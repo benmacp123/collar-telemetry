@@ -210,3 +210,8 @@ VPC_BLVU_283,tag-event,deployment-end-comments (end type transmission-end); from
 219391942,dead,"individual death-comments, stork oberschwaben","Found with broken wing, euthanized.",,found
 219398904,dead,"individual death-comments, stork oberschwaben",Died in the Spanish province Guadalajara on 2014-09-07; lat: 40.643; long: -2.627,,reported
 219402359,dead,"individual death-comments, stork oberschwaben",Dead in central Spain.,,reported
+84797-Sabado,dead,animal-death-comments (no end type),"Died during migration",,
+136416-Fenix,dead,animal-death-comments (no end type),"killed by fox",,
+136415-Simona,dead,animal-death-comments (no end type),"Likely poisoned.  Carcass found next to dead sheep along with another Turkey Vulture and two Chimango Caracaras",,
+163485-Artful_Dodger,dead-after-track,animal-death-comments (no end type); last fix 2020-05-19 is 7 months before deploy-off and the comment gives no date,"Bird died at a cactus farm, cause of death unknown",,
+127590-Mandeb,dead-after-track,animal-death-comments (end type equipment-failure),"Unit failed. Bird found dead three years later hundred kilometers away from last location.",,

@@ -7,6 +7,7 @@ runs are seeded and reproduce byte for byte. Do not edit by hand.
 |---|---|---|
 | `replay/<study>/<scenario>/summary.json` | Settings, cleaner and lifecycle drop counts, and incident counts for one replay | `make replay` |
 | `replay/storks-<population>/...` | The same for the white stork tuning populations (`storks-sw-germany`, `storks-bavaria`), from the hourly extract. The three held-out populations are never replayed by this target, and `--study` refuses them | `make replay` |
+| `heldout/acopian-vultures.json` | The held-out Acopian vultures as loaded, with no detector run: fixes and dropped rows, labels, each labelled death's final stationary hours, the carcass-death count and the accessory activity readings. The study is never replayed by `make replay` | `make heldout-check` |
 | `replay/<study>/<scenario>/incidents.jsonl` | Every incident from that replay (not committed; regenerated) | `make replay` |
 | `replay/<variant>/deaths.json` | What was injected into a synthetic variant (`jackals-synthetic`, `elephants-synthetic`): per synthetic deployment, its real source, carcass regime, death time and position, and carcass fix count | `make replay` |
 | `evaluation/<variant>-all.json` | A synthetic variant's deaths scored by carcass regime and pooled, from the computed death start and the injected time | `make evaluate` |

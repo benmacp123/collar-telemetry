@@ -104,7 +104,7 @@ the study name, 2026-10-30). So the study does record a body-state sensor
 under CC0. The rest needs the data owner's permission and a licence that
 allows redistribution before it can be used here.
 
-## Candidate: Vultures Acopian Center USA GPS (not committed)
+## Vultures Acopian Center USA GPS (committed 2026-11-29, held out unseen)
 
 - **Data package:** Bildstein KL, Barber D, Bechard MJ, Graña Grilli M,
   Therrien J (2021) Data from: Study "Vultures Acopian Center USA GPS"
@@ -117,6 +117,22 @@ allows redistribution before it can be used here.
   needs the citation above.
 - **Checked:** 2026-10-30 (file list, the first 4 KB of the accessory file,
   the reference data and the README; nothing committed).
+- **Committed 2026-11-29** by `make fetch-acopian` (`scripts/fetch_acopian.py`)
+  from the DOI package, each file checked against the repository's MD5. The
+  reference data is committed unchanged and the README as `raw/ACOPIAN.md`.
+  The GPS and accessory events are **adapted** (as CC BY allows, with this
+  note): only the columns the loaders and the flat-activity cue read are kept
+  (GPS: `visible`, `timestamp`, position, `gps:hdop`, `sensor-type`, ids;
+  accessory: `visible`, `timestamp`, `external-temperature`, both activity
+  counts, both voltages, `sensor-type`, ids), rows unchanged and in file
+  order, then split into parts under 50 MB (`...-gps-1..3.csv`,
+  `...-accessory-1..2.csv`).
+- **Tracks end at the death.** The package holds only events inside each
+  deployment window, and each dead bird's window closes at its recorded
+  death (last fix at or just before `deploy-off`; for example Ricky
+  "stopped moving on 2014-02-28", retrieved 2014-03-15, last fix 02-28). So
+  none of the 8 labelled deaths keeps a stationary tail of 24 h, and the set
+  holds no carcass death to score (`results/heldout/acopian-vultures.json`).
 - **Sensor types:** `gps` (`..._2003-2021-gps.csv`, 309 MB) and
   `accessory-measurements` (`..._2003-2021-accessory.csv`, 109 MB): tag
   external temperature, activity count (`gt:activity-count` for GeoTrak
@@ -126,7 +142,10 @@ allows redistribution before it can be used here.
   periods, with unvarying locations, suggests a detached tag or a bird
   that is down.
 - **Deployments:** 85 (73 turkey, 12 black vultures). 5 end `dead`; about
-  10 have comments that describe a death, not yet labelled. One of these
+  10 have comments that describe a death. Labelled 2026-11-29 in
+  `data/labels.csv` from the comments only: 3 more `dead` (Sabado, Fenix,
+  Simona); Mandeb and Artful_Dodger (last fix 7 months before `deploy-off`)
+  `dead-after-track`. One of these
   ("Mandeb") died years after its tag failed, so it is not a death inside
   the track. No tag ID is shared with study 24797204.
 

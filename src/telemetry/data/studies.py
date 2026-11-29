@@ -4,6 +4,8 @@ Shared by the profiling script and the replay runner, so both read the
 same files the same way.
 
 ``STUDIES`` holds the three studies committed as Movebank exports.
+``ACOPIAN`` is a fourth, held out whole and kept apart for the same reason
+as the held-out storks.
 ``STORKS`` holds the five white stork populations committed as an hourly
 extract, each on one side of the split in ``data/splits.csv``. They are a
 separate list so that nothing loads a held-out population by iterating
@@ -330,3 +332,45 @@ def tuning_storks() -> list[ExtractStudy]:
         list[ExtractStudy]: Populations the split file marks ``tuning``.
     """
     return [study for study in STORKS if study.split == TUNING]
+
+
+@dataclass(frozen=True)
+class HeldOutStudy(Study):
+    """A whole study held out as one set, kept out of ``STUDIES``.
+
+    ``set_name`` is the set the experiment file files it under, so the same
+    ``is_fresh(study.group, study.split)`` check that guards the stork
+    populations guards it too.
+    """
+
+    set_name: str = "all"
+
+    @property
+    def split(self) -> str:
+        """The set the whole study belongs to.
+
+        Returns:
+            str: ``set_name``.
+        """
+        return self.set_name
+
+    def accessory_paths(self, raw: Path) -> list[Path]:
+        """Paths of the study's accessory (non-location sensor) parts.
+
+        Args:
+            raw: The raw data directory.
+
+        Returns:
+            list[Path]: Accessory CSVs in part order.
+        """
+        return sorted(raw.glob(f"{self.stem}-accessory-*.csv"), key=part_number)
+
+
+# The vulture held-out set (step 4.1). Not in ``STUDIES``: only the scoring
+# run and the load check, which runs no detector, may read it.
+ACOPIAN = HeldOutStudy(
+    "acopian-vultures",
+    "Vultures, Acopian Center",
+    "Vultures Acopian Center USA GPS_2003-2021",
+    "{stem}-gps-*.csv",
+)

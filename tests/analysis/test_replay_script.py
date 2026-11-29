@@ -51,3 +51,10 @@ def test_a_fresh_population_cannot_be_named(monkeypatch):
     )
     with pytest.raises(SystemExit):
         script.parse_args()
+
+
+def test_acopian_is_not_replayed():
+    """A routine replay never reaches the held-out Acopian vultures."""
+    from telemetry.data.studies import ACOPIAN
+
+    assert ACOPIAN.slug not in {study.slug for study in _replay_script().REPLAYED}
