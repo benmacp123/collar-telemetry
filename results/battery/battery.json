@@ -1,0 +1,454 @@
+{
+  "scenario": "gsm",
+  "gate": {
+    "thresholds_mv": [
+      3700.0,
+      3725.0,
+      3750.0,
+      3775.0,
+      3800.0,
+      3825.0,
+      3850.0,
+      3875.0,
+      3900.0
+    ],
+    "max_found_birds": 1,
+    "found_grade": "found",
+    "real_silence_hours": 24
+  },
+  "populations": [
+    {
+      "study": "storks-sw-germany",
+      "title": "White stork, SW Germany",
+      "summary": {
+        "gap": 887,
+        "real": 584,
+        "held_back": 303,
+        "no_voltage": 5,
+        "true": 77,
+        "false": 809,
+        "median_mv_real": 3725,
+        "median_mv_held_back": 4008
+      },
+      "rows": [
+        {
+          "threshold_mv": null,
+          "marked": 0,
+          "marked_real": 0,
+          "marked_true": 0,
+          "marked_false": 0,
+          "found_birds_marked": 0,
+          "unmarked": 887,
+          "load_unmarked": 0.644,
+          "load_unmarked_by_bird": [
+            0.489178,
+            0.793266
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 0
+        },
+        {
+          "threshold_mv": 3700.0,
+          "marked": 32,
+          "marked_real": 32,
+          "marked_true": 5,
+          "marked_false": 27,
+          "found_birds_marked": 0,
+          "unmarked": 855,
+          "load_unmarked": 0.62,
+          "load_unmarked_by_bird": [
+            0.466372,
+            0.77036
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 4
+        },
+        {
+          "threshold_mv": 3725.0,
+          "marked": 310,
+          "marked_real": 301,
+          "marked_true": 18,
+          "marked_false": 292,
+          "found_birds_marked": 5,
+          "unmarked": 577,
+          "load_unmarked": 0.419,
+          "load_unmarked_by_bird": [
+            0.352069,
+            0.499957
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 15
+        },
+        {
+          "threshold_mv": 3750.0,
+          "marked": 415,
+          "marked_real": 394,
+          "marked_true": 20,
+          "marked_false": 395,
+          "found_birds_marked": 7,
+          "unmarked": 472,
+          "load_unmarked": 0.342,
+          "load_unmarked_by_bird": [
+            0.297274,
+            0.406208
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 17
+        },
+        {
+          "threshold_mv": 3775.0,
+          "marked": 454,
+          "marked_real": 423,
+          "marked_true": 25,
+          "marked_false": 429,
+          "found_birds_marked": 8,
+          "unmarked": 433,
+          "load_unmarked": 0.314,
+          "load_unmarked_by_bird": [
+            0.268955,
+            0.379782
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 22
+        },
+        {
+          "threshold_mv": 3800.0,
+          "marked": 504,
+          "marked_real": 462,
+          "marked_true": 28,
+          "marked_false": 476,
+          "found_birds_marked": 10,
+          "unmarked": 383,
+          "load_unmarked": 0.278,
+          "load_unmarked_by_bird": [
+            0.238808,
+            0.345635
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 25
+        },
+        {
+          "threshold_mv": 3825.0,
+          "marked": 537,
+          "marked_real": 483,
+          "marked_true": 31,
+          "marked_false": 506,
+          "found_birds_marked": 10,
+          "unmarked": 350,
+          "load_unmarked": 0.254,
+          "load_unmarked_by_bird": [
+            0.209478,
+            0.326659
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 28
+        },
+        {
+          "threshold_mv": 3850.0,
+          "marked": 549,
+          "marked_real": 488,
+          "marked_true": 35,
+          "marked_false": 514,
+          "found_birds_marked": 10,
+          "unmarked": 338,
+          "load_unmarked": 0.245,
+          "load_unmarked_by_bird": [
+            0.20118,
+            0.316253
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 31
+        },
+        {
+          "threshold_mv": 3875.0,
+          "marked": 567,
+          "marked_real": 491,
+          "marked_true": 38,
+          "marked_false": 529,
+          "found_birds_marked": 10,
+          "unmarked": 320,
+          "load_unmarked": 0.232,
+          "load_unmarked_by_bird": [
+            0.189352,
+            0.302816
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 34
+        },
+        {
+          "threshold_mv": 3900.0,
+          "marked": 603,
+          "marked_real": 498,
+          "marked_true": 43,
+          "marked_false": 560,
+          "found_birds_marked": 10,
+          "unmarked": 284,
+          "load_unmarked": 0.206,
+          "load_unmarked_by_bird": [
+            0.1661,
+            0.272362
+          ],
+          "deaths_alerted": 72,
+          "deaths_only_marked": 39
+        }
+      ],
+      "choice": 3700.0,
+      "models": [
+        {
+          "model": "GPRS Solar Logger (Superburst)",
+          "gap": 374,
+          "marked": 5
+        },
+        {
+          "model": "Solar GSM",
+          "gap": 244,
+          "marked": 19
+        },
+        {
+          "model": "GPRS Solar",
+          "gap": 237,
+          "marked": 8
+        },
+        {
+          "model": "GPRS Logger",
+          "gap": 14,
+          "marked": 0
+        },
+        {
+          "model": "e-obs GmbH",
+          "gap": 10,
+          "marked": 0
+        },
+        {
+          "model": "GPRS Solar Bird",
+          "gap": 4,
+          "marked": 0
+        },
+        {
+          "model": "Solar Bird",
+          "gap": 4,
+          "marked": 0
+        }
+      ]
+    },
+    {
+      "study": "storks-bavaria",
+      "title": "White stork, Bavaria",
+      "summary": {
+        "gap": 607,
+        "real": 246,
+        "held_back": 361,
+        "no_voltage": 44,
+        "true": 64,
+        "false": 491,
+        "median_mv_real": 3983,
+        "median_mv_held_back": 3988
+      },
+      "rows": [
+        {
+          "threshold_mv": null,
+          "marked": 0,
+          "marked_real": 0,
+          "marked_true": 0,
+          "marked_false": 0,
+          "found_birds_marked": 0,
+          "unmarked": 607,
+          "load_unmarked": 0.411,
+          "load_unmarked_by_bird": [
+            0.341824,
+            0.501989
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 0
+        },
+        {
+          "threshold_mv": 3700.0,
+          "marked": 10,
+          "marked_real": 10,
+          "marked_true": 6,
+          "marked_false": 4,
+          "found_birds_marked": 1,
+          "unmarked": 597,
+          "load_unmarked": 0.404,
+          "load_unmarked_by_bird": [
+            0.337297,
+            0.492365
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 1
+        },
+        {
+          "threshold_mv": 3725.0,
+          "marked": 29,
+          "marked_real": 25,
+          "marked_true": 14,
+          "marked_false": 13,
+          "found_birds_marked": 3,
+          "unmarked": 578,
+          "load_unmarked": 0.392,
+          "load_unmarked_by_bird": [
+            0.325894,
+            0.477325
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 7
+        },
+        {
+          "threshold_mv": 3750.0,
+          "marked": 36,
+          "marked_real": 31,
+          "marked_true": 18,
+          "marked_false": 15,
+          "found_birds_marked": 3,
+          "unmarked": 571,
+          "load_unmarked": 0.387,
+          "load_unmarked_by_bird": [
+            0.321316,
+            0.471339
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 8
+        },
+        {
+          "threshold_mv": 3775.0,
+          "marked": 42,
+          "marked_real": 37,
+          "marked_true": 21,
+          "marked_false": 17,
+          "found_birds_marked": 4,
+          "unmarked": 565,
+          "load_unmarked": 0.383,
+          "load_unmarked_by_bird": [
+            0.318809,
+            0.465441
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 11
+        },
+        {
+          "threshold_mv": 3800.0,
+          "marked": 53,
+          "marked_real": 45,
+          "marked_true": 25,
+          "marked_false": 22,
+          "found_birds_marked": 5,
+          "unmarked": 554,
+          "load_unmarked": 0.375,
+          "load_unmarked_by_bird": [
+            0.312578,
+            0.455554
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 14
+        },
+        {
+          "threshold_mv": 3825.0,
+          "marked": 61,
+          "marked_real": 51,
+          "marked_true": 28,
+          "marked_false": 26,
+          "found_birds_marked": 6,
+          "unmarked": 546,
+          "load_unmarked": 0.37,
+          "load_unmarked_by_bird": [
+            0.307879,
+            0.449026
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 16
+        },
+        {
+          "threshold_mv": 3850.0,
+          "marked": 80,
+          "marked_real": 60,
+          "marked_true": 32,
+          "marked_false": 39,
+          "found_birds_marked": 8,
+          "unmarked": 527,
+          "load_unmarked": 0.357,
+          "load_unmarked_by_bird": [
+            0.296675,
+            0.43658
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 20
+        },
+        {
+          "threshold_mv": 3875.0,
+          "marked": 93,
+          "marked_real": 63,
+          "marked_true": 33,
+          "marked_false": 51,
+          "found_birds_marked": 8,
+          "unmarked": 514,
+          "load_unmarked": 0.348,
+          "load_unmarked_by_bird": [
+            0.287081,
+            0.428804
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 21
+        },
+        {
+          "threshold_mv": 3900.0,
+          "marked": 111,
+          "marked_real": 70,
+          "marked_true": 36,
+          "marked_false": 65,
+          "found_birds_marked": 9,
+          "unmarked": 496,
+          "load_unmarked": 0.336,
+          "load_unmarked_by_bird": [
+            0.277078,
+            0.417382
+          ],
+          "deaths_alerted": 51,
+          "deaths_only_marked": 24
+        }
+      ],
+      "choice": 3700.0,
+      "models": [
+        {
+          "model": "e-obs GmbH",
+          "gap": 209,
+          "marked": 2
+        },
+        {
+          "model": "GPS GSM solar bird",
+          "gap": 116,
+          "marked": 3
+        },
+        {
+          "model": "GSM Solar",
+          "gap": 92,
+          "marked": 1
+        },
+        {
+          "model": "GPRS Solar",
+          "gap": 72,
+          "marked": 3
+        },
+        {
+          "model": "unknown",
+          "gap": 44,
+          "marked": 0
+        },
+        {
+          "model": "GPRS solar",
+          "gap": 37,
+          "marked": 0
+        },
+        {
+          "model": "GSM Bird Solar",
+          "gap": 35,
+          "marked": 1
+        },
+        {
+          "model": "GPRS Bird Solar",
+          "gap": 2,
+          "marked": 0
+        }
+      ]
+    }
+  ]
+}

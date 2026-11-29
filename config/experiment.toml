@@ -187,6 +187,43 @@ found_grade = "found"
 # Bavaria marks 2 true alerts on found birds already at 2 fixes a day, both
 # from one bird (a road kill); SW Germany meets it up to 8.
 
+# Step 3.1 (g): a low-battery mark on stork gap alerts. Written on 2026-11-29
+# before any gap alert was compared with the labels. Already known when it was
+# written (step 3.1 (e), from the committed GSM replays): of gap alerts on a
+# real silence, 79% (SW Germany) and 33% (Bavaria) end at a last-fix voltage
+# at or below the population's 10th percentile of all fixes (3,798 and 3,900
+# mV); the lowest voltages seen sit near 3,725-3,830 mV in SW Germany and
+# 3,750-3,810 mV in Bavaria whatever the tag-model label. The labels are
+# inconsistent free text, so the population stands in for the tag's settings.
+#
+# Signal: battery voltage in mV at the gap alert's last fix (the time its text
+# states, matched to the minute, as the text rounds down). No reading means no
+# value, and the alert is not marked. An alert at or below a threshold would be
+# marked `low_battery`: still raised, counted apart.
+#
+# Decision rule: stork tuning populations only, each on its own, under the
+# storks' scenario. Each population takes its own threshold: the highest in
+# `thresholds_mv` at which at most `max_found_birds` birds graded `found` have
+# a true gap alert (open after the death start) newly marked. Counting birds,
+# not alerts, was chosen before this run (in step (f) it was only a logged
+# option). A population with no passing threshold gets no mark, and the miss is
+# reported. Reported, not chosen on: marked share; unmarked gap load per
+# animal-month with a by-bird interval; the split between real silences (no
+# fix in the data for `real_silence_hours` after the last fix) and fixes held
+# back by the scenario's outage days; and the marked share by tag-model label.
+[gate.low_battery]
+thresholds_mv = [3700.0, 3725.0, 3750.0, 3775.0, 3800.0, 3825.0, 3850.0, 3875.0, 3900.0]
+max_found_birds = 1
+found_grade = "found"
+real_silence_hours = 24
+# Result of the rule above, run once on 2026-11-29 (`make battery-gate`,
+# results/battery/BATTERY.md): both populations pass only at 3,700 mV, the grid's
+# floor, where the mark is small: 32 of 887 gap alerts (SW Germany) and 10 of
+# 607 (Bavaria). Above it, found dead birds are marked fast (5 and 3 at 3,725
+# mV): carcass tags run low too, so voltage does not tell a dying bird from a
+# pausing tag. Owner's decision (2026-11-29): no mark is added; the gain is
+# negligible and it hides every true gap alert of 5 dead birds.
+
 # How far false alerts must fall for a precision target to be possible. At
 # base rate b and precision p, false alerts per animal-month can be at most
 # b * (1 - p) / p. 33% is the measured precision that about 5 true alerts need
